@@ -1,4 +1,4 @@
-/* Viva-Inspired Pure White & Warm Paper Editorial Theme */
+/* Pure White & Warm Paper Editorial Theme */
 :root {
   --bg: #fcfcfa;
   --bg-dot: rgba(24, 24, 27, 0.06);
@@ -10,7 +10,7 @@
   --text-secondary: #3f3f46;
   --text-muted: #71717a;
 
-  /* Signature Viva-inspired pastel & crimson accents */
+  /* Signature pastel & crimson accents */
   --rose: #e11d48;
   --rose-hover: #be123c;
   --rose-soft: #fff1f2;
@@ -316,7 +316,7 @@ body {
   margin-bottom: 26px;
 }
 
-/* Viva-Style Pure White Architecture Canvas */
+/* Pure White Architecture Canvas */
 .arch-canvas {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -338,7 +338,7 @@ body {
   padding-left: 4px;
 }
 
-/* Signature Viva Blush Dashed Framework Box */
+/* Blush Dashed Framework Box */
 .arch-core {
   background: linear-gradient(180deg, #fff5f6 0%, #fffafb 100%);
   border: 1.8px dashed #fb7185;

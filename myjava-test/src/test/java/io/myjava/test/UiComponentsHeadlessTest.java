@@ -60,11 +60,11 @@ class UiComponentsHeadlessTest {
             test.shortcut("Ctrl+C");
             assertEquals("Java 2", test.backend().clipboard().getText());
 
-            test.typeText("Viva");
-            assertEquals("Viva", name.peek());
+            test.typeText("MyJava");
+            assertEquals("MyJava", name.peek());
 
             test.shortcut("Ctrl+V");
-            assertEquals("VivaJava 2", name.peek());
+            assertEquals("MyJavaJava 2", name.peek());
         }
     }
 

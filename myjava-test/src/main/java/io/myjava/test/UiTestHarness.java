@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * Viva-style no-window headless test harness for JUnit 5 tests.
+ * No-window headless test harness for JUnit 5 UI tests.
  * Runs the full UI pipeline (Layout, Retained Scene, A11y Tree, CPU Rasterizer) without creating any OS window.
  */
 public final class UiTestHarness implements AutoCloseable {

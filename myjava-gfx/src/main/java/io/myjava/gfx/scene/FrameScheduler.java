@@ -4,7 +4,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Demand-driven frame scheduler implementing the Viva "Idle: zero frames" invariant.
+ * Demand-driven frame scheduler enforcing the "Idle: zero frames" invariant.
  * When nothing is dirty and no animation is active, zero frames are produced.
  */
 public final class FrameScheduler {

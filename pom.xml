@@ -10,7 +10,7 @@
     <packaging>pom</packaging>
 
     <name>MyJava Desktop Framework</name>
-    <description>Pure Java 25 GPU-native desktop UI framework inspired by Viva Architecture (zero JNI, no WebView, idle zero frames)</description>
+    <description>Pure Java 25 GPU-native desktop UI framework (zero JNI, no WebView, idle zero frames)</description>
 
     <modules>
         <module>myjava-gfx</module>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MyJava — Pure Java 25 GPU-Native Desktop Framework</title>
-  <meta name="description" content="MyJava 是参考 Viva 架构构建的纯 Java 25 原生 GPU 桌面端开发框架：零 JNI、无 WebView、Direct3D 11 + DirectWrite、保留场景图、Idle 零帧、自定义无边框标题栏与免窗口测试。" />
+  <title>MyJava — 纯 Java 25 原生 GPU 桌面端开发框架</title>
+  <meta name="description" content="MyJava 是基于 JDK 25 FFM API 构建的纯 Java 原生 GPU 桌面端开发框架：零 JNI、无 WebView、Direct3D 11 + DirectWrite、保留场景图、静置零帧、自定义无边框标题栏与免窗口测试。" />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -20,15 +20,16 @@
         <span class="brand-tag">v0.1 · JDK 25</span>
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
-        <a href="#architecture">Architecture</a>
-        <a href="#playground">Code &amp; Demo</a>
-        <a href="#components">Components</a>
-        <a href="#comparison">Compare</a>
-        <a href="#quickstart">Quickstart</a>
+        <a href="#architecture" data-i18n="nav.arch">架构设计</a>
+        <a href="#playground" data-i18n="nav.playground">代码体验</a>
+        <a href="#components" data-i18n="nav.components">组件库</a>
+        <a href="#comparison" data-i18n="nav.compare">方案对比</a>
+        <a href="#quickstart" data-i18n="nav.quickstart">快速开始</a>
       </nav>
       <div class="nav-actions">
+        <button id="lang-toggle" class="btn btn-outline btn-sm" type="button" title="切换中英文 / Switch Language">EN</button>
         <a href="https://github.com/Ezreal-byte/myjava" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub</a>
-        <a href="#quickstart" class="btn btn-primary btn-sm">开始使用</a>
+        <a href="#quickstart" class="btn btn-primary btn-sm" data-i18n="nav.cta">开始使用</a>
       </div>
     </div>
   </header>
@@ -37,82 +38,82 @@
     <!-- Hero Section -->
     <section class="hero container">
       <div class="hero-emblem">
-        <img src="assets/logo.svg" alt="MyJava Prism Logo" width="68" height="68" />
+        <img src="assets/logo.svg" alt="MyJava Logo" width="68" height="68" />
       </div>
 
       <div class="pill-row">
-        <span class="pill pill-purple">Java-first</span>
-        <span class="pill pill-blue">GPU-native</span>
-        <span class="pill pill-rose">No WebView</span>
-        <span class="pill pill-green">No bundled runtime</span>
+        <span class="pill pill-purple" data-i18n="pill.java">纯 Java 优先</span>
+        <span class="pill pill-blue" data-i18n="pill.gpu">原生 GPU 渲染</span>
+        <span class="pill pill-rose" data-i18n="pill.noweb">无 WebView</span>
+        <span class="pill pill-green" data-i18n="pill.zero">零 JNI · 0 外部依赖</span>
       </div>
 
-      <h1 class="hero-title">
+      <h1 class="hero-title" data-i18n-html="hero.title">
         纯 Java 原生 GPU<br />桌面端开发框架
       </h1>
 
-      <p class="hero-subtitle">
-        受 <strong>Viva</strong> 与 <strong>Mygo</strong> 启发，基于 <strong>JDK 25 FFM API</strong> 零 JNI 直调系统底层图形与窗口接口。
-        内置保留场景图、自定义顶部操作栏、DirectWrite ClearType 排版、<strong>Idle 静置零帧</strong>、无障碍树与免窗口 JUnit 5 测试。
+      <p class="hero-subtitle" data-i18n-html="hero.subtitle">
+        基于 <strong>JDK 25 正式版 FFM API</strong>，无需一行 C 代码与 JNI 胶水，直接调用系统底层窗口与图形接口。
+        内置保留场景图、自定义顶部操作栏、DirectWrite ClearType 文本排版、<strong>静置零帧</strong>、原生无障碍树与免窗口 JUnit 5 测试。
       </p>
 
       <div class="hero-cta">
-        <a href="#quickstart" class="btn btn-primary btn-lg">运行 Showcase Demo</a>
-        <a href="#architecture" class="btn btn-outline btn-lg">查看 Viva 风格架构</a>
+        <a href="#quickstart" class="btn btn-primary btn-lg" data-i18n="hero.ctaDemo">运行演示应用</a>
+        <a href="#architecture" class="btn btn-outline btn-lg" data-i18n="hero.ctaArch">查看分层架构</a>
         <div class="cmd-pill" role="group" aria-label="Maven run command">
           <code>mvn -pl myjava-demo exec:java</code>
-          <button class="copy-btn" data-copy="mvn -pl myjava-demo exec:java" type="button">复制</button>
+          <button class="copy-btn" data-copy="mvn -pl myjava-demo exec:java" data-i18n="common.copy" type="button">复制</button>
         </div>
       </div>
 
-      <!-- Live Windows 11 GPU Showcase (Custom Frameless Title Bar!) -->
+      <!-- Live Windows 11 GPU Showcase -->
       <div class="showcase-shell">
         <div class="showcase-meta">
           <span class="meta-dot"></span>
-          <span>Windows 11 实机渲染截图 · 自定义顶部操作栏 · Win32 + Direct3D 11 + Direct2D 1.1 + DirectWrite (125% HiDPI)</span>
-          <span class="pill pill-green pill-xs">Live GPU Capture</span>
+          <span data-i18n="showcase.meta">Windows 11 实机渲染截图 · 自定义无边框顶部操作栏 · Win32 + Direct3D 11 + Direct2D 1.1 + DirectWrite (125% HiDPI)</span>
+          <span class="pill pill-green pill-xs" data-i18n="showcase.badge">GPU 实机截图</span>
         </div>
         <div class="showcase-frame">
           <img
             src="assets/demo-gpu.png"
-            alt="MyJava Studio 自定义无边框顶部操作栏与 Direct3D 11 GPU 实机渲染截图"
+            alt="MyJava Studio 原生 Windows 11 Direct3D 11 GPU 实机渲染截图"
             class="showcase-img"
           />
         </div>
       </div>
 
-      <!-- Key Budgets Strip (Viva-style crisp white cards) -->
+      <!-- Key Budgets Strip -->
       <div class="metrics-strip">
         <div class="metric-card">
-          <span class="metric-kicker">Idle Overhead</span>
-          <strong class="metric-num c-green">0 Frames</strong>
-          <span class="metric-sub">阻塞于 Win32 GetMessageW，静置 0% CPU</span>
+          <span class="metric-kicker" data-i18n="metric.idle.k">静置渲染开销</span>
+          <strong class="metric-num c-green" data-i18n="metric.idle.v">0 帧</strong>
+          <span class="metric-sub" data-i18n="metric.idle.s">阻塞于 Win32 GetMessageW，静置 0% CPU</span>
         </div>
         <div class="metric-card">
-          <span class="metric-kicker">Native Bridge</span>
+          <span class="metric-kicker" data-i18n="metric.ffm.k">原生系统调用</span>
           <strong class="metric-num c-blue">Java 25 FFM</strong>
-          <span class="metric-sub">纯 Java 直调 COM / Win32，零 JNI 胶水</span>
+          <span class="metric-sub" data-i18n="metric.ffm.s">纯 Java 直调 COM / Win32，零 JNI 胶水</span>
         </div>
         <div class="metric-card">
-          <span class="metric-kicker">Runtime Deps</span>
+          <span class="metric-kicker" data-i18n="metric.deps.k">核心运行时依赖</span>
           <strong class="metric-num c-rose">0 JARs</strong>
-          <span class="metric-sub">核心 5 模块零第三方运行时依赖</span>
+          <span class="metric-sub" data-i18n="metric.deps.s">核心 5 模块零第三方运行时依赖</span>
         </div>
         <div class="metric-card">
-          <span class="metric-kicker">UI &amp; Chrome</span>
-          <strong class="metric-num c-purple">22+ Widgets</strong>
-          <span class="metric-sub">含自定义 TitleBar、BrandLogo 与 A11y</span>
+          <span class="metric-kicker" data-i18n="metric.ui.k">内置组件与窗口栏</span>
+          <strong class="metric-num c-purple" data-i18n="metric.ui.v">22+ 组件</strong>
+          <span class="metric-sub" data-i18n="metric.ui.s">含自定义顶部栏、矢量 Logo 与无障碍树</span>
         </div>
       </div>
     </section>
 
-    <!-- Viva-Style Architecture Diagram -->
+    <!-- Architecture Diagram -->
     <section id="architecture" class="section container">
       <div class="section-header-row">
         <div>
-          <span class="eyebrow">ARCHITECTURE</span>
-          <h2>MyJava Architecture</h2>
-          <p>严格对标 Viva 分层理念：上层纯 Java 声明式 UI，中层保留场景图与无障碍树，底层零 JNI 直连系统 API。</p>
+          <span class="eyebrow" data-i18n="arch.eyebrow">分层架构</span>
+          <h2 data-i18n="arch.title">MyJava 框架架构</h2>
+          <p data-i18n="arch.desc">点击下方任意模块查看对应的 Maven 子模块与核心源码类：上层纯 Java 声明式 UI，中层保留场景图与无障碍树，底层零 JNI 直调系统 API。</p>
         </div>
         <div class="pill-row pill-row-left">
           <span class="pill pill-purple pill-xs">Java-first</span>
@@ -126,37 +127,37 @@
         <div class="arch-board">
           <!-- Column 1 -->
           <div class="arch-col">
-            <div class="arch-col-label">Your Application</div>
+            <div class="arch-col-label" data-i18n="arch.colApp">你的应用层</div>
 
             <button class="arch-card active" data-arch="ui" type="button">
               <div class="arch-card-head">
                 <span class="arch-badge b-purple">&lt;/&gt;</span>
-                <strong>Java app</strong>
+                <strong data-i18n="arch.nodeApp">Java 桌面应用</strong>
               </div>
               <div class="arch-pills">
-                <span class="tag tag-purple">ui · 22+ components</span>
-                <span class="tag tag-amber">Theme · Focus · Keymap · TitleBar</span>
+                <span class="tag tag-purple" data-i18n="arch.tagUi">ui · 22+ 原生组件</span>
+                <span class="tag tag-amber" data-i18n="arch.tagTheme">主题 · 焦点 · 快捷键 · 顶栏</span>
               </div>
             </button>
 
             <button class="arch-card" data-arch="test" type="button">
               <div class="arch-card-head">
                 <span class="arch-badge b-green">✓</span>
-                <strong>mvn test</strong>
+                <strong data-i18n="arch.nodeTest">mvn test 自动化测试</strong>
               </div>
               <div class="arch-pills">
-                <span class="tag tag-green">No window needed</span>
+                <span class="tag tag-green" data-i18n="arch.tagNoWin">无需打开窗口</span>
                 <span class="tag tag-neutral">myjava-test</span>
               </div>
             </button>
           </div>
 
           <div class="arch-connector">
-            <span>Declare<br />UI in Java</span>
+            <span data-i18n-html="arch.arrowLeft">纯 Java<br />声明 UI</span>
             <div class="connector-arrow c-purple">⇢</div>
           </div>
 
-          <!-- Column 2: MYJAVA FRAMEWORK (Viva Blush Dashed Box) -->
+          <!-- Column 2: MYJAVA FRAMEWORK -->
           <div class="arch-core">
             <div class="arch-core-head">
               <img src="assets/logo.svg" alt="MyJava" width="32" height="32" />
@@ -166,35 +167,35 @@
             <button class="arch-card" data-arch="gfx" type="button">
               <div class="arch-card-head">
                 <span class="arch-badge b-rose">▦</span>
-                <strong>gfx</strong>
+                <strong data-i18n="arch.nodeGfx">gfx 图形内核</strong>
               </div>
               <div class="arch-pills">
-                <span class="tag tag-purple">Canvas</span>
-                <span class="tag tag-blue">Retained scene</span>
-                <span class="tag tag-amber">Text shaping</span>
-                <span class="tag tag-green">Idle: zero frames</span>
+                <span class="tag tag-purple" data-i18n="arch.tagCanvas">矢量画布</span>
+                <span class="tag tag-blue" data-i18n="arch.tagScene">保留场景图</span>
+                <span class="tag tag-amber" data-i18n="arch.tagText">文本排版</span>
+                <span class="tag tag-green" data-i18n="arch.tagIdle">静置零帧</span>
               </div>
             </button>
 
             <div class="arch-sub-grid">
               <button class="arch-sub" data-arch="window" type="button">
-                <strong>Native window</strong>
-                <span>Custom TitleBar</span>
+                <strong data-i18n="arch.subWin">原生窗口</strong>
+                <span data-i18n="arch.subWinDesc">自定义顶栏</span>
               </button>
               <button class="arch-sub" data-arch="headless" type="button">
-                <strong>Headless</strong>
+                <strong data-i18n="arch.subHeadless">无头模式</strong>
                 <span>CI / JUnit 5</span>
               </button>
               <button class="arch-sub" data-arch="cpu" type="button">
-                <strong>CPU Raster</strong>
-                <span>SDF Software</span>
+                <strong data-i18n="arch.subCpu">CPU 光栅化</strong>
+                <span data-i18n="arch.subCpuDesc">SDF 软件渲染</span>
               </button>
             </div>
 
             <button class="arch-card" data-arch="a11y" type="button">
               <div class="arch-card-head">
                 <span class="arch-badge b-green">♿</span>
-                <strong>Accessibility tree</strong>
+                <strong data-i18n="arch.nodeA11y">无障碍语义树</strong>
               </div>
               <div class="arch-pills">
                 <span class="tag tag-blue">UI Automation</span>
@@ -205,18 +206,18 @@
           </div>
 
           <div class="arch-connector">
-            <span>Direct<br />system APIs</span>
+            <span data-i18n-html="arch.arrowRight">直调系统<br />原生 API</span>
             <div class="connector-arrow c-rose">⇄</div>
           </div>
 
           <!-- Column 3: Operating System -->
           <div class="arch-col">
-            <div class="arch-col-label">Operating System</div>
+            <div class="arch-col-label" data-i18n="arch.colOs">操作系统后端</div>
 
             <button class="arch-card" data-arch="windows" type="button">
               <div class="arch-card-head">
                 <span class="arch-badge b-blue">⊞</span>
-                <strong>Windows</strong>
+                <strong data-i18n="arch.nodeWin">Windows（已完整实现）</strong>
               </div>
               <div class="arch-pills">
                 <span class="tag tag-blue">Win32 · Direct3D 11 · DirectWrite · DWM</span>
@@ -226,7 +227,7 @@
             <button class="arch-card" data-arch="macos" type="button">
               <div class="arch-card-head">
                 <span class="arch-badge b-neutral">⌘</span>
-                <strong>macOS (SPI)</strong>
+                <strong data-i18n="arch.nodeMac">macOS（SPI 预留）</strong>
               </div>
               <div class="arch-pills">
                 <span class="tag tag-purple">Cocoa · Metal · CoreText</span>
@@ -236,7 +237,7 @@
             <button class="arch-card" data-arch="linux" type="button">
               <div class="arch-card-head">
                 <span class="arch-badge b-amber">🐧</span>
-                <strong>Linux (SPI)</strong>
+                <strong data-i18n="arch.nodeLinux">Linux（SPI 预留）</strong>
               </div>
               <div class="arch-pills">
                 <span class="tag tag-amber">XCB · Vulkan · Pango / Cairo</span>
@@ -246,32 +247,32 @@
             <button class="arch-card" data-arch="cpu" type="button">
               <div class="arch-card-head">
                 <span class="arch-badge b-green">▣</span>
-                <strong>No GPU</strong>
+                <strong data-i18n="arch.nodeNoGpu">无 GPU 降级（已实现）</strong>
               </div>
               <div class="arch-pills">
-                <span class="tag tag-green">Built-in CPU rasterizer</span>
+                <span class="tag tag-green" data-i18n="arch.tagCpu">内置纯 Java CPU 光栅化器</span>
               </div>
             </button>
           </div>
         </div>
 
-        <!-- Bottom Tooling Strip (mirrors Viva's bottom capsule bar) -->
+        <!-- Bottom Tooling Strip -->
         <div class="tooling-bar">
           <div class="tool-item">
             <span class="tool-icon c-purple">♥</span>
-            <div><strong>myjava-ui</strong><span>Fluent Java DSL</span></div>
+            <div><strong>myjava-ui</strong><span data-i18n="tool.ui">流畅 Java 声明式 DSL</span></div>
           </div>
           <div class="tool-item">
             <span class="tool-icon c-blue">▣</span>
-            <div><strong>myjava-platform</strong><span>Zero-JNI FFM</span></div>
+            <div><strong>myjava-platform</strong><span data-i18n="tool.plat">零 JNI FFM 后端</span></div>
           </div>
           <div class="tool-item">
             <span class="tool-icon c-green">✓</span>
-            <div><strong>myjava-test</strong><span>Headless JUnit 5</span></div>
+            <div><strong>myjava-test</strong><span data-i18n="tool.test">免窗口 JUnit 5 驱动</span></div>
           </div>
           <div class="tool-item">
             <span class="tool-icon c-amber">✦</span>
-            <div><strong>jlink / jpackage</strong><span>Standalone bundle</span></div>
+            <div><strong>jlink / jpackage</strong><span data-i18n="tool.pkg">独立桌面包分发</span></div>
           </div>
         </div>
       </div>
@@ -280,11 +281,11 @@
       <div class="arch-inspector" id="arch-detail" aria-live="polite">
         <div>
           <span class="pill pill-rose pill-xs" id="arch-module">myjava-ui</span>
-          <h3 id="arch-title">纯 Java 声明式 UI、Flexbox 布局与 22+ 组件</h3>
+          <h3 id="arch-title"></h3>
           <p id="arch-desc"></p>
         </div>
         <div>
-          <div class="inspector-label">核心实现类</div>
+          <div class="inspector-label" data-i18n="arch.coreFiles">核心实现类</div>
           <ul id="arch-files" class="inspector-files"></ul>
         </div>
       </div>
@@ -293,47 +294,45 @@
     <!-- Code & Live Idle Zero-Frame Playground -->
     <section id="playground" class="section container">
       <div class="section-center">
-        <span class="eyebrow">DECLARATIVE JAVA DSL</span>
-        <h2>像写现代原生代码一样构建桌面界面</h2>
-        <p>没有 XML 模板，没有 CSS 运行时开销。类型安全、IDE 全自动补全，结合细粒度 <code>Signal&lt;T&gt;</code> 按需驱动单帧重绘。</p>
+        <span class="eyebrow" data-i18n="play.eyebrow">声明式 JAVA DSL</span>
+        <h2 data-i18n="play.title">像写现代原生代码一样构建桌面界面</h2>
+        <p data-i18n-html="play.desc">没有 XML 模板，没有 CSS 运行时开销。类型安全、IDE 全自动补全，结合细粒度 <code>Signal&lt;T&gt;</code> 按需驱动单帧重绘。</p>
       </div>
 
       <div class="playground-grid">
-        <!-- Editorial Light Code Panel -->
         <div class="code-card">
           <div class="code-tabs" role="tablist">
-            <button class="code-tab active" data-code="titlebar" role="tab" type="button">自定义顶部栏</button>
-            <button class="code-tab" data-code="counter" role="tab" type="button">Signal 响应式</button>
-            <button class="code-tab" data-code="form" role="tab" type="button">表单与输入</button>
-            <button class="code-tab" data-code="test" role="tab" type="button">免窗口测试</button>
+            <button class="code-tab active" data-code="titlebar" data-i18n="play.tab.titlebar" role="tab" type="button">自定义顶部栏</button>
+            <button class="code-tab" data-code="counter" data-i18n="play.tab.counter" role="tab" type="button">Signal 响应式</button>
+            <button class="code-tab" data-code="form" data-i18n="play.tab.form" role="tab" type="button">表单与输入</button>
+            <button class="code-tab" data-code="test" data-i18n="play.tab.test" role="tab" type="button">免窗口测试</button>
           </div>
           <div class="code-body">
-            <button id="copy-code-btn" class="copy-btn copy-corner" type="button">复制</button>
+            <button id="copy-code-btn" class="copy-btn copy-corner" data-i18n="common.copy" type="button">复制</button>
             <pre><code id="code-display"></code></pre>
           </div>
         </div>
 
-        <!-- Live Interactive Simulator -->
         <div class="sim-card">
           <div class="sim-top">
-            <strong>Idle: zero frames 交互模拟器</strong>
-            <span class="pill pill-green pill-xs" id="sim-frames">Frames: 1</span>
+            <strong data-i18n="sim.title">静置零帧（Idle: 0 frames）交互模拟器</strong>
+            <span class="pill pill-green pill-xs" id="sim-frames">渲染帧: 1</span>
           </div>
           <div class="sim-body">
-            <p class="sim-tip">操作下方控件，每次状态改变仅触发 <strong>1 帧</strong> 重绘；停止操作后帧数立即静止。</p>
+            <p class="sim-tip" data-i18n-html="sim.tip">操作下方控件，每次状态改变仅触发 <strong>1 帧</strong> 重绘；停止操作后帧数立即静止。</p>
             <div class="sim-field">
-              <label for="sim-name">Display Name (<code>Signal&lt;String&gt;</code>)</label>
-              <input id="sim-name" type="text" value="Alex Chen" />
+              <label for="sim-name" data-i18n-html="sim.nameLabel">显示名称 (<code>Signal&lt;String&gt;</code>)</label>
+              <input id="sim-name" type="text" value="陈明" />
             </div>
-            <div class="sim-preview" id="sim-greeting">Welcome back, Alex Chen</div>
+            <div class="sim-preview" id="sim-greeting">欢迎回来，陈明</div>
             <div class="sim-actions">
-              <button id="sim-inc" class="btn btn-primary btn-sm" type="button">Primary (+1)</button>
-              <button id="sim-reset" class="btn btn-outline btn-sm" type="button">Reset</button>
-              <span class="pill pill-rose pill-xs" id="sim-clicks">Clicks: 0</span>
+              <button id="sim-inc" class="btn btn-primary btn-sm" data-i18n="sim.inc" type="button">主按钮 (+1)</button>
+              <button id="sim-reset" class="btn btn-outline btn-sm" data-i18n="sim.reset" type="button">重置</button>
+              <span class="pill pill-rose pill-xs" id="sim-clicks">点击: 0</span>
             </div>
             <div class="sim-field">
               <div class="sim-slider-row">
-                <label for="sim-slider">Build Readiness (<code>Slider → ProgressBar</code>)</label>
+                <label for="sim-slider" data-i18n-html="sim.sliderLabel">构建进度 (<code>Slider → ProgressBar</code>)</label>
                 <span id="sim-pct" class="mono">68%</span>
               </div>
               <input id="sim-slider" type="range" min="0" max="100" value="68" />
@@ -343,7 +342,7 @@
             </div>
             <div class="sim-footer">
               <span class="meta-dot"></span>
-              <span>Event Loop: <strong>Idle (0% CPU · 0 GPU frames)</strong></span>
+              <span data-i18n-html="sim.footer">事件循环状态：<strong>静置休眠（0% CPU · 0 GPU 帧）</strong></span>
             </div>
           </div>
         </div>
@@ -353,18 +352,18 @@
     <!-- Components Gallery -->
     <section id="components" class="section container">
       <div class="section-center">
-        <span class="eyebrow">BUILT-IN COMPONENTS</span>
-        <h2>22+ 现代原生自绘组件</h2>
-        <p>覆盖自定义顶部操作栏、品牌 Logo、完整表单输入、弹性布局、虚拟化列表与焦点锁定弹窗。</p>
+        <span class="eyebrow" data-i18n="comp.eyebrow">内置组件生态</span>
+        <h2 data-i18n="comp.title">22+ 现代原生自绘组件</h2>
+        <p data-i18n="comp.desc">覆盖自定义顶部操作栏、品牌 Logo、完整表单输入、弹性布局、虚拟化列表与焦点锁定弹窗。</p>
       </div>
 
       <div class="filter-bar" role="tablist">
-        <button class="filter-pill active" data-filter="all" type="button">全部 (22)</button>
-        <button class="filter-pill" data-filter="chrome" type="button">窗口与品牌</button>
-        <button class="filter-pill" data-filter="layout" type="button">布局与容器</button>
-        <button class="filter-pill" data-filter="input" type="button">表单与交互</button>
-        <button class="filter-pill" data-filter="display" type="button">展示与状态</button>
-        <button class="filter-pill" data-filter="nav" type="button">导航与弹层</button>
+        <button class="filter-pill active" data-filter="all" data-i18n="comp.f.all" type="button">全部 (22)</button>
+        <button class="filter-pill" data-filter="chrome" data-i18n="comp.f.chrome" type="button">窗口与品牌</button>
+        <button class="filter-pill" data-filter="layout" data-i18n="comp.f.layout" type="button">布局与容器</button>
+        <button class="filter-pill" data-filter="input" data-i18n="comp.f.input" type="button">表单与交互</button>
+        <button class="filter-pill" data-filter="display" data-i18n="comp.f.display" type="button">展示与状态</button>
+        <button class="filter-pill" data-filter="nav" data-i18n="comp.f.nav" type="button">导航与弹层</button>
       </div>
 
       <div class="comp-grid" id="comp-grid"></div>
@@ -373,53 +372,22 @@
     <!-- Comparison Table -->
     <section id="comparison" class="section container">
       <div class="section-center">
-        <span class="eyebrow">WHY MYJAVA</span>
-        <h2>纯 Java 桌面框架的现代演进</h2>
-        <p>对比 WebView/Electron 封装与传统 Swing/JavaFX，MyJava 追求更薄的系统抽象与更低的静置开销。</p>
+        <span class="eyebrow" data-i18n="cmp.eyebrow">技术定位对比</span>
+        <h2 data-i18n="cmp.title">纯 Java 桌面框架的现代演进</h2>
+        <p data-i18n="cmp.desc">对比 WebView/Electron 封装与传统 Swing/JavaFX，MyJava 追求更薄的系统抽象与更低的静置开销。</p>
       </div>
 
       <div class="table-card">
         <table class="cmp-table">
           <thead>
             <tr>
-              <th>维度</th>
+              <th data-i18n="cmp.h.dim">对比维度</th>
               <th class="col-hl">MyJava (JDK 25 FFM)</th>
               <th>Electron / WebView</th>
               <th>Swing / JavaFX</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>图形与文本管线</td>
-              <td class="col-hl"><strong>Direct3D 11 + Direct2D + DirectWrite</strong><br /><span class="sub">内置纯 Java CPU 光栅化降级</span></td>
-              <td>Chromium / 系统 WebView DOM</td>
-              <td>Java2D / Prism 传统渲染管线</td>
-            </tr>
-            <tr>
-              <td>系统原生调用</td>
-              <td class="col-hl"><strong>Java 25 FFM（零 JNI / 零 C 代码）</strong></td>
-              <td>C++ Addons + JSON IPC</td>
-              <td>重度平台 JNI 动态库</td>
-            </tr>
-            <tr>
-              <td>自定义窗口顶栏</td>
-              <td class="col-hl"><strong>原生支持（DWM 圆角 + 拖拽 + 缩放）</strong></td>
-              <td>Frameless BrowserWindow</td>
-              <td>需手动 Hack 原生装饰</td>
-            </tr>
-            <tr>
-              <td>静置资源占用</td>
-              <td class="col-hl"><strong>Idle: 0 Frames（阻塞 GetMessageW）</strong></td>
-              <td>多进程常驻高内存占用</td>
-              <td>常驻渲染与事件线程</td>
-            </tr>
-            <tr>
-              <td>免窗口自动化测试</td>
-              <td class="col-hl"><strong>内置 Headless + 无障碍树断言</strong></td>
-              <td>依赖重型浏览器测试驱动</td>
-              <td>依赖真实屏幕与 Robot</td>
-            </tr>
-          </tbody>
+          <tbody id="cmp-tbody"></tbody>
         </table>
       </div>
     </section>
@@ -428,19 +396,19 @@
     <section id="quickstart" class="section container">
       <div class="qs-card">
         <div class="section-center qs-head">
-          <span class="eyebrow">QUICKSTART</span>
-          <h2>三条命令即可运行 MyJava</h2>
-          <p>仅需 <strong>JDK 25 LTS</strong> 与 <strong>Maven</strong>，开箱即用。</p>
+          <span class="eyebrow" data-i18n="qs.eyebrow">快速上手</span>
+          <h2 data-i18n="qs.title">三条命令即可运行 MyJava</h2>
+          <p data-i18n-html="qs.desc">仅需 <strong>JDK 25 LTS</strong> 与 <strong>Maven</strong>，无需额外安装 C/C++ 工具链。</p>
         </div>
 
         <div class="qs-list">
           <div class="qs-item">
             <span class="qs-num">01</span>
             <div class="qs-content">
-              <strong>运行全部免窗口测试与 Windows FFM 冒烟测试</strong>
+              <strong data-i18n="qs.s1">运行全部免窗口测试与 Windows FFM 实机冒烟测试</strong>
               <div class="qs-cmd">
                 <code>mvn clean test</code>
-                <button class="copy-btn" data-copy="mvn clean test" type="button">复制</button>
+                <button class="copy-btn" data-copy="mvn clean test" data-i18n="common.copy" type="button">复制</button>
               </div>
             </div>
           </div>
@@ -448,10 +416,10 @@
           <div class="qs-item">
             <span class="qs-num">02</span>
             <div class="qs-content">
-              <strong>启动自定义顶栏 + Direct3D 11 GPU 展示应用</strong>
+              <strong data-i18n="qs.s2">启动自定义顶部栏 + Direct3D 11 GPU 中文演示应用</strong>
               <div class="qs-cmd">
                 <code>mvn -pl myjava-demo exec:java</code>
-                <button class="copy-btn" data-copy="mvn -pl myjava-demo exec:java" type="button">复制</button>
+                <button class="copy-btn" data-copy="mvn -pl myjava-demo exec:java" data-i18n="common.copy" type="button">复制</button>
               </div>
             </div>
           </div>
@@ -459,10 +427,10 @@
           <div class="qs-item">
             <span class="qs-num">03</span>
             <div class="qs-content">
-              <strong>切换纯 Java 内置 CPU 光栅化器（无 GPU 降级模式）</strong>
+              <strong data-i18n="qs.s3">切换内置纯 Java CPU 光栅化器（无 GPU 降级模式）</strong>
               <div class="qs-cmd">
                 <code>mvn -pl myjava-demo exec:java -Dmyjava.backend=cpu</code>
-                <button class="copy-btn" data-copy="mvn -pl myjava-demo exec:java -Dmyjava.backend=cpu" type="button">复制</button>
+                <button class="copy-btn" data-copy="mvn -pl myjava-demo exec:java -Dmyjava.backend=cpu" data-i18n="common.copy" type="button">复制</button>
               </div>
             </div>
           </div>
@@ -477,7 +445,7 @@
         <img src="assets/logo.svg" alt="MyJava Logo" width="30" height="30" />
         <div>
           <strong>MyJava Framework</strong>
-          <p>Java-first · GPU-native · No WebView · Inspired by Viva &amp; Mygo</p>
+          <p data-i18n="footer.sub">纯 Java 25 · 原生 GPU 渲染 · 无 WebView · 零 JNI · 静置零帧</p>
         </div>
       </div>
       <div class="footer-mods">
