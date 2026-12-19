@@ -51,6 +51,7 @@ public final class D3D11GpuSurface implements GraphicsSurface {
     private static final int VT_D2D_DC_SET_TARGET = 74;
 
     private static final int D2D1_TEXT_ANTIALIAS_MODE_CLEARTYPE = 1;
+    private static final int D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE = 2;
 
     private final Arena arena = Arena.ofConfined();
     private final MemorySegment d3dDevice;
@@ -187,10 +188,14 @@ public final class D3D11GpuSurface implements GraphicsSurface {
             ComSupport.checkHr(hr, "ID2D1Device::CreateDeviceContext");
             this.d2dContext = outD2dCtx.get(ADDRESS, 0);
 
-            // Enable ClearType text antialiasing
+            // Use Grayscale AA at HiDPI (>= 120% scale) like WinUI 3 / Edge to avoid CJK stroke
+            // over-thickening and RGB fringing on colored buttons; keep ClearType on 1x (96 DPI) displays.
+            int textAaMode = dpiScale >= 1.2f
+                    ? D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE
+                    : D2D1_TEXT_ANTIALIAS_MODE_CLEARTYPE;
             ComSupport.vtableHandle(d2dContext, VT_D2D_RT_SET_TEXT_AA,
                     FunctionDescriptor.ofVoid(ADDRESS, JAVA_INT))
-                    .invokeExact(d2dContext, D2D1_TEXT_ANTIALIAS_MODE_CLEARTYPE);
+                    .invokeExact(d2dContext, textAaMode);
 
             // Create reusable SolidColorBrush
             MemorySegment initColor = arena.allocate(16, 4);

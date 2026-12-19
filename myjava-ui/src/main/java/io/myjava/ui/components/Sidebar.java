@@ -45,7 +45,7 @@ public final class Sidebar extends FlexBox {
             FlexBox grp = new FlexBox(FlexDirection.COLUMN).widthFill().gap(3f);
             if (g.title() != null && !g.title().isEmpty()) {
                 grp.child(new FlexBox(FlexDirection.ROW).padding(4, 10)
-                        .child(new Text(g.title()).small().bold().muted()));
+                        .child(new Text(g.title()).small().muted()));
             }
             for (NavItem item : g.items()) {
                 grp.child(new SidebarRow(activeKey, item));

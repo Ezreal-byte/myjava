@@ -43,7 +43,7 @@ public final class Badge extends UiNode {
     public Size measure(LayoutConstraints constraints, UiContext ctx) {
         lastLabel = labelSupplier.get();
         if (lastLabel == null) lastLabel = "";
-        FontSpec font = ctx.theme().fontSmall().withWeight(FontSpec.WEIGHT_SEMIBOLD);
+        FontSpec font = ctx.theme().fontSmall().withWeight(FontSpec.WEIGHT_MEDIUM);
         ShapedText st = ctx.textShaper().shape(lastLabel, font, Float.POSITIVE_INFINITY, TextAlign.LEFT);
         return new Size(
                 constraints.clampWidth(st.width() + 20f),
@@ -77,7 +77,7 @@ public final class Badge extends UiNode {
         canvas.fillRoundedRect(b, pill, bg);
         canvas.strokeRoundedRect(b, pill, new Stroke(fg.withAlpha(0.28f), 1f));
 
-        FontSpec font = t.fontSmall().withWeight(FontSpec.WEIGHT_SEMIBOLD);
+        FontSpec font = t.fontSmall().withWeight(FontSpec.WEIGHT_MEDIUM);
         ShapedText st = ctx.textShaper().shape(lastLabel, font, Float.POSITIVE_INFINITY, TextAlign.LEFT);
         float tx = b.x() + (b.width() - st.width()) * 0.5f;
         float ty = b.y() + (b.height() - st.height()) * 0.5f;

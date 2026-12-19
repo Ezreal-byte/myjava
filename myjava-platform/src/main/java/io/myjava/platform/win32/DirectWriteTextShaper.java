@@ -15,6 +15,7 @@ import java.lang.foreign.SymbolLookup;
 import java.lang.invoke.MethodHandle;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import static java.lang.foreign.ValueLayout.ADDRESS;
@@ -192,20 +193,38 @@ public final class DirectWriteTextShaper implements TextShaper, AutoCloseable {
         }
     }
 
+    private static int normalizeDirectWriteWeight(FontSpec font) {
+        int w = font.weight();
+        // Segoe UI has no 500 (Medium) face and falls back to 400, whereas DirectWrite's CJK
+        // fallback (Microsoft YaHei UI, which only ships 400 Regular & 700 Bold) snaps 500 UP to 700 Bold,
+        // causing mixed Latin/CJK strings (e.g. "搜索... (Ctrl+K)") to render thick Bold CJK next to thin Latin.
+        // Normalizing <= 500 to 400 keeps Latin and CJK stroke weights completely balanced across buttons & nav.
+        if (w > 400 && w <= 500) {
+            return 400;
+        }
+        return w;
+    }
+
     private MemorySegment getOrCreateFormat(FontSpec font, TextAlign align, boolean wrap) {
-        FormatKey key = new FormatKey(font, wrap);
+        int effectiveWeight = normalizeDirectWriteWeight(font);
+        FontSpec normFont = effectiveWeight == font.weight() ? font : font.withWeight(effectiveWeight);
+        FormatKey key = new FormatKey(normFont, wrap);
         MemorySegment cached = formatCache.get(key);
         if (cached != null) return cached;
 
         try (Arena scratch = Arena.ofConfined()) {
-            MemorySegment familyW = ComSupport.utf16(scratch, font.family());
-            MemorySegment localeW = ComSupport.utf16(scratch, "en-US");
+            MemorySegment familyW = ComSupport.utf16(scratch, normFont.family());
+            String localeTag = Locale.getDefault().toLanguageTag();
+            if (localeTag == null || localeTag.isEmpty() || "und".equals(localeTag)) {
+                localeTag = "zh-CN";
+            }
+            MemorySegment localeW = ComSupport.utf16(scratch, localeTag);
             MemorySegment outFmt = scratch.allocate(ADDRESS);
-            int style = font.italic() ? DWRITE_FONT_STYLE_ITALIC : DWRITE_FONT_STYLE_NORMAL;
+            int style = normFont.italic() ? DWRITE_FONT_STYLE_ITALIC : DWRITE_FONT_STYLE_NORMAL;
 
             int hr = (int) mhCreateFormat.invokeExact(
-                    factory, familyW, MemorySegment.NULL, font.weight(), style,
-                    DWRITE_FONT_STRETCH_NORMAL, font.size(), localeW, outFmt);
+                    factory, familyW, MemorySegment.NULL, normFont.weight(), style,
+                    DWRITE_FONT_STRETCH_NORMAL, normFont.size(), localeW, outFmt);
             ComSupport.checkHr(hr, "IDWriteFactory::CreateTextFormat");
             MemorySegment fmt = outFmt.get(ADDRESS, 0);
 
