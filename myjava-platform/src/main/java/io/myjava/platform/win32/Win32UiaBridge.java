@@ -20,7 +20,7 @@ import static java.lang.foreign.ValueLayout.JAVA_LONG;
 
 /**
  * Windows UI Automation (uiautomationcore.dll) accessibility bridge via pure Java 25 FFM COM upcalls.
- * Responds to Win32 WM_GETOBJECT (UiaRootObjectId = -25) with a live IRawElementProviderSimple COM object.
+ * Responds to Win32 WM_GETOBJECT (UiaRootObjectId = -25) with a strict IRawElementProviderSimple COM object.
  */
 public final class Win32UiaBridge implements A11yBridge {
     public static final long UIA_ROOT_OBJECT_ID = -25L;
@@ -31,19 +31,31 @@ public final class Win32UiaBridge implements A11yBridge {
 
     private final MemorySegment hwnd;
     private final Arena arena = Arena.ofShared();
+    private final MemorySegment iidIUnknown;
+    private final MemorySegment iidRawElementProviderSimple;
     private final MethodHandle mhUiaReturnProvider;
     private final MethodHandle mhUiaHostProviderFromHwnd;
     private final MethodHandle mhUiaRaiseEvent;
+    private final MethodHandle mhUiaDisconnectProvider;
     private final MemorySegment comProviderObject;
     private final AtomicInteger refCount = new AtomicInteger(1);
     private volatile A11yTree latestTree = A11yTree.EMPTY;
+    private boolean closed = false;
 
     public Win32UiaBridge(MemorySegment hwnd) {
         this.hwnd = hwnd;
+        // IID_IUnknown = {00000000-0000-0000-C000-000000000046}
+        this.iidIUnknown = ComSupport.guid(arena,
+                0x00000000, 0x0000, 0x0000, 0xC0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x46);
+        // IID_IRawElementProviderSimple = {D6DD68D1-86FD-4332-8666-9ABEDEA2D24C}
+        this.iidRawElementProviderSimple = ComSupport.guid(arena,
+                0xD6DD68D1, 0x86FD, 0x4332, 0x86, 0x66, 0x9A, 0xBE, 0xDE, 0xA2, 0xD2, 0x4C);
+
         Linker linker = Linker.nativeLinker();
         MethodHandle retProv = null;
         MethodHandle hostProv = null;
         MethodHandle raiseEvt = null;
+        MethodHandle disconnectProv = null;
         try {
             SymbolLookup uia = SymbolLookup.libraryLookup("uiautomationcore.dll", arena);
             retProv = uia.find("UiaReturnRawElementProvider")
@@ -58,10 +70,15 @@ public final class Win32UiaBridge implements A11yBridge {
                     .map(s -> linker.downcallHandle(s,
                             FunctionDescriptor.of(JAVA_INT, ADDRESS, JAVA_INT)))
                     .orElse(null);
+            disconnectProv = uia.find("UiaDisconnectProvider")
+                    .map(s -> linker.downcallHandle(s,
+                            FunctionDescriptor.of(JAVA_INT, ADDRESS)))
+                    .orElse(null);
         } catch (Throwable ignored) {}
         this.mhUiaReturnProvider = retProv;
         this.mhUiaHostProviderFromHwnd = hostProv;
         this.mhUiaRaiseEvent = raiseEvt;
+        this.mhUiaDisconnectProvider = disconnectProv;
         this.comProviderObject = buildComProvider(linker);
     }
 
@@ -123,7 +140,7 @@ public final class Win32UiaBridge implements A11yBridge {
     }
 
     public long handleWmGetObject(long wParam, long lParam) {
-        if (lParam != UIA_ROOT_OBJECT_ID || mhUiaReturnProvider == null || ComSupport.isNull(comProviderObject)) {
+        if (closed || lParam != UIA_ROOT_OBJECT_ID || mhUiaReturnProvider == null || ComSupport.isNull(comProviderObject)) {
             return 0L;
         }
         try {
@@ -136,7 +153,7 @@ public final class Win32UiaBridge implements A11yBridge {
     @Override
     public void updateTree(A11yTree tree, A11yTreeDiff diff) {
         this.latestTree = tree;
-        if (diff != null && diff.focusChanged() && mhUiaRaiseEvent != null && !ComSupport.isNull(comProviderObject)) {
+        if (!closed && diff != null && diff.focusChanged() && mhUiaRaiseEvent != null && !ComSupport.isNull(comProviderObject)) {
             try {
                 int _r = (int) mhUiaRaiseEvent.invokeExact(comProviderObject, UIA_FOCUS_CHANGED_EVENT_ID);
             } catch (Throwable ignored) {}
@@ -147,14 +164,28 @@ public final class Win32UiaBridge implements A11yBridge {
         return latestTree;
     }
 
-    // COM upcall implementations
+    private static boolean guidEquals(MemorySegment a, MemorySegment b) {
+        return a.get(JAVA_LONG, 0) == b.get(JAVA_LONG, 0)
+                && a.get(JAVA_LONG, 8) == b.get(JAVA_LONG, 8);
+    }
+
+    // Strict COM upcall implementations
     @SuppressWarnings("unused")
     private int comQueryInterface(MemorySegment self, MemorySegment riid, MemorySegment ppv) {
         if (ComSupport.isNull(ppv)) return E_NOINTERFACE;
         MemorySegment out = ppv.reinterpret(ADDRESS.byteSize());
-        out.set(ADDRESS, 0, comProviderObject);
-        refCount.incrementAndGet();
-        return S_OK;
+        if (ComSupport.isNull(riid)) {
+            out.set(ADDRESS, 0, MemorySegment.NULL);
+            return E_NOINTERFACE;
+        }
+        MemorySegment requested = riid.reinterpret(16);
+        if (guidEquals(requested, iidIUnknown) || guidEquals(requested, iidRawElementProviderSimple)) {
+            out.set(ADDRESS, 0, comProviderObject);
+            refCount.incrementAndGet();
+            return S_OK;
+        }
+        out.set(ADDRESS, 0, MemorySegment.NULL);
+        return E_NOINTERFACE;
     }
 
     @SuppressWarnings("unused")
@@ -186,7 +217,7 @@ public final class Win32UiaBridge implements A11yBridge {
     @SuppressWarnings("unused")
     private int comGetPropertyValue(MemorySegment self, int propertyId, MemorySegment pRetVal) {
         if (!ComSupport.isNull(pRetVal)) {
-            // Leave VARIANT as VT_EMPTY (0) so UIA uses default host/window properties cleanly
+            // Leave VARIANT as VT_EMPTY (0) so UIA delegates cleanly to host/default properties
             pRetVal.reinterpret(24).fill((byte) 0);
         }
         return S_OK;
@@ -206,6 +237,13 @@ public final class Win32UiaBridge implements A11yBridge {
 
     @Override
     public void close() {
+        if (closed) return;
+        closed = true;
+        if (mhUiaDisconnectProvider != null && !ComSupport.isNull(comProviderObject)) {
+            try {
+                int _d = (int) mhUiaDisconnectProvider.invokeExact(comProviderObject);
+            } catch (Throwable ignored) {}
+        }
         arena.close();
     }
 }
