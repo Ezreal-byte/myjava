@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="mj-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5F6"/>
+      <stop offset="100%" stop-color="#FFE4E8"/>
+    </linearGradient>
+    <linearGradient id="mj-left" x1="26" y1="30" x2="64" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+    <linearGradient id="mj-right" x1="102" y1="30" x2="64" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </linearGradient>
+    <linearGradient id="mj-spark" x1="64" y1="16" x2="64" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF4D6D"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft rounded tile container -->
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#mj-bg)" stroke="#FECDD3" stroke-width="2"/>
+
+  <!-- Top floating Java/Prism spark diamond -->
+  <path d="M64 20 L74 34 L64 46 L54 34 Z" fill="url(#mj-spark)"/>
+
+  <!-- Left faceted wing of geometric M -->
+  <path d="M28 42 L44 36 L64 68 L64 96 L44 64 L44 98 L28 92 Z" fill="url(#mj-left)"/>
+
+  <!-- Right faceted wing of geometric M -->
+  <path d="M100 42 L84 36 L64 68 L64 96 L84 64 L84 98 L100 92 Z" fill="url(#mj-right)"/>
+
+  <!-- Crisp center highlight facet -->
+  <path d="M64 68 L74 52 L64 82 L54 52 Z" fill="#FFFFFF" fill-opacity="0.28"/>
+</svg>
