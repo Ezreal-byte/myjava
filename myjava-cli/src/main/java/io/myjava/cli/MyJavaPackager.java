@@ -1,10 +1,17 @@
 package io.myjava.cli;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
+import java.util.zip.Deflater;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 
 /**
  * MyJava One-Stop Packaging CLI:
@@ -28,9 +35,11 @@ public final class MyJavaPackager {
 
         switch (cmd) {
             case "info" -> printInfo();
-            case "build", "package" -> packageWindows(root, "package".equals(cmd));
+            case "build" -> packageWindows(root, false, false);
+            case "package" -> packageWindows(root, true, false);
+            case "package-full" -> packageWindows(root, true, true);
             default -> {
-                System.out.println("Usage: myjava [info | build | package]");
+                System.out.println("Usage: myjava [info | build | package | package-full]");
                 System.exit(1);
             }
         }
@@ -43,9 +52,9 @@ public final class MyJavaPackager {
         System.out.println("csc.exe:  " + Files.exists(Path.of("C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe")));
     }
 
-    public static void packageWindows(Path root, boolean buildSetup) throws Exception {
+    public static void packageWindows(Path root, boolean buildSetup, boolean bundleJre) throws Exception {
         Path distDir = root.resolve("dist");
-        Path appDir = distDir.resolve("MyJavaStudio");
+        Path appDir = distDir.resolve(bundleJre ? "MyJavaStudio-Full" : "MyJavaStudio");
         Path appSubDir = appDir.resolve("app");
         Files.createDirectories(appSubDir);
 
@@ -59,7 +68,16 @@ public final class MyJavaPackager {
         IconGenerator.generateIco(icoPath, 256);
         System.out.printf("[MyJava CLI] Generated Icon: %s (%.1f KB)%n", icoPath, Files.size(icoPath) / 1024.0);
 
-        // 3. Native Windows GUI .exe launcher (via built-in .NET csc.exe)
+        // 3. Optional bundled minimal JRE 25 (jlink java.base when available, else pruned runtime)
+        Path runtimeDir = appDir.resolve("runtime");
+        if (bundleJre) {
+            prepareBundledRuntime(runtimeDir);
+            long rtBytes = directorySize(runtimeDir);
+            System.out.printf("[MyJava CLI] Bundled Minimal JRE 25: %s (%.2f MB uncompressed)%n",
+                    runtimeDir, rtBytes / (1024.0 * 1024.0));
+        }
+
+        // 4. Native Windows GUI .exe launcher (via built-in .NET csc.exe)
         Path exePath = appDir.resolve("MyJavaStudio.exe");
         Path csc = Path.of("C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe");
         if (Files.exists(csc)) {
@@ -69,16 +87,88 @@ public final class MyJavaPackager {
             System.out.println("[MyJava CLI] csc.exe not found; skipped native .exe launcher.");
         }
 
-        // 4. Write Inno Setup .iss template for enterprise customization
+        // 5. Write Inno Setup .iss template for enterprise customization
         writeInnoScript(distDir.resolve("MyJavaStudio.iss"));
 
-        // 5. Build standalone Windows Setup Installer via built-in iexpress.exe
+        // 6. Build standalone Windows Setup Installer via built-in iexpress.exe
         if (buildSetup && Files.exists(exePath)) {
-            Path setupExe = distDir.resolve("MyJavaStudio-Setup.exe");
-            buildIExpressInstaller(distDir, appDir, exePath, fatJar, icoPath, setupExe);
+            Path setupExe = distDir.resolve(bundleJre ? "MyJavaStudio-Setup-Full.exe" : "MyJavaStudio-Setup.exe");
+            buildIExpressInstaller(distDir, appDir, exePath, fatJar, icoPath, bundleJre ? runtimeDir : null, setupExe);
             if (Files.exists(setupExe)) {
-                System.out.printf("[MyJava CLI] Built Windows Installer: %s (%.1f KB)%n", setupExe, Files.size(setupExe) / 1024.0);
+                double sizeMb = Files.size(setupExe) / (1024.0 * 1024.0);
+                if (sizeMb >= 1.0) {
+                    System.out.printf("[MyJava CLI] Built Windows Installer: %s (%.2f MB)%n", setupExe, sizeMb);
+                } else {
+                    System.out.printf("[MyJava CLI] Built Windows Installer: %s (%.1f KB)%n", setupExe, Files.size(setupExe) / 1024.0);
+                }
             }
+        }
+    }
+
+    private static void prepareBundledRuntime(Path targetRuntime) throws Exception {
+        deleteTree(targetRuntime);
+        Path javaHome = Path.of(System.getProperty("java.home"));
+        Path jlink = javaHome.resolve("bin").resolve("jlink.exe");
+        Path jmods = javaHome.resolve("jmods");
+        if (Files.exists(jlink) && Files.isDirectory(jmods)) {
+            System.out.println("[MyJava CLI] Running jlink --add-modules java.base ...");
+            Process p = new ProcessBuilder(
+                    jlink.toString(),
+                    "--module-path", jmods.toString(),
+                    "--add-modules", "java.base",
+                    "--strip-debug",
+                    "--no-man-pages",
+                    "--no-header-files",
+                    "--compress=zip-9",
+                    "--output", targetRuntime.toAbsolutePath().toString()
+            ).inheritIO().start();
+            int rc = p.waitFor();
+            if (rc == 0 && Files.exists(targetRuntime.resolve("bin").resolve("javaw.exe"))) {
+                return;
+            }
+            deleteTree(targetRuntime);
+        }
+
+        // Fallback for nomod JDK/JBR: prune to minimal java.base-only runtime (no CDS .jsa, no AWT/Swing/Font/JCEF, no ct.sym)
+        System.out.println("[MyJava CLI] jmods not present in JAVA_HOME; assembling pruned JRE 25 (java.base core)...");
+        Path binOut = targetRuntime.resolve("bin");
+        Path serverOut = binOut.resolve("server");
+        Path libOut = targetRuntime.resolve("lib");
+        Files.createDirectories(serverOut);
+        Files.createDirectories(libOut);
+
+        // Copy jvm.dll only (skip 63.6 MB classes*.jsa CDS archives)
+        Files.copy(javaHome.resolve("bin").resolve("server").resolve("jvm.dll"),
+                serverOut.resolve("jvm.dll"), StandardCopyOption.REPLACE_EXISTING);
+
+        // Copy minimal java.base & MSVC CRT binaries (skip AWT/Swing/Font/Media/Debugger/Dev tools)
+        Set<String> coreBin = Set.of(
+                "javaw.exe", "java.dll", "jli.dll", "jimage.dll", "verify.dll", "zip.dll",
+                "nio.dll", "net.dll", "syslookup.dll", "fallbackLinker.dll",
+                "vcruntime140.dll", "vcruntime140_1.dll", "msvcp140.dll", "ucrtbase.dll"
+        );
+        try (var stream = Files.list(javaHome.resolve("bin"))) {
+            for (Path f : stream.toList()) {
+                if (!Files.isRegularFile(f)) continue;
+                String name = f.getFileName().toString().toLowerCase();
+                if (coreBin.contains(name) || (name.startsWith("api-ms-win-") && name.endsWith(".dll"))) {
+                    Files.copy(f, binOut.resolve(f.getFileName()), StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
+        }
+
+        // Copy essential lib files (skip ct.sym, jvm.lib, jrt-fs.jar, font configs)
+        for (String lf : List.of("modules", "jvm.cfg", "tzdb.dat", "tzmappings")) {
+            Path src = javaHome.resolve("lib").resolve(lf);
+            if (Files.exists(src)) {
+                Files.copy(src, libOut.resolve(lf), StandardCopyOption.REPLACE_EXISTING);
+            }
+        }
+
+        // Copy conf/
+        Path confSrc = javaHome.resolve("conf");
+        if (Files.isDirectory(confSrc)) {
+            copyTree(confSrc, targetRuntime.resolve("conf"));
         }
     }
 
@@ -151,13 +241,29 @@ public final class MyJavaPackager {
     }
 
     private static void buildIExpressInstaller(
-            Path distDir, Path appDir, Path exePath, Path fatJar, Path icoPath, Path setupOut
+            Path distDir, Path appDir, Path exePath, Path fatJar, Path icoPath, Path runtimeDir, Path setupOut
     ) throws Exception {
         Path stage = distDir.resolve("_setup_stage");
+        deleteTree(stage);
         Files.createDirectories(stage);
-        Files.copy(exePath, stage.resolve("MyJavaStudio.exe"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-        Files.copy(fatJar, stage.resolve("MyJavaStudio.jar"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-        Files.copy(icoPath, stage.resolve("myjava.ico"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        Files.copy(exePath, stage.resolve("MyJavaStudio.exe"), StandardCopyOption.REPLACE_EXISTING);
+        Files.copy(fatJar, stage.resolve("MyJavaStudio.jar"), StandardCopyOption.REPLACE_EXISTING);
+        Files.copy(icoPath, stage.resolve("myjava.ico"), StandardCopyOption.REPLACE_EXISTING);
+
+        boolean hasRuntime = runtimeDir != null && Files.isDirectory(runtimeDir);
+        if (hasRuntime) {
+            Path rtZip = stage.resolve("runtime.zip");
+            zipDirectory(runtimeDir, rtZip);
+            System.out.printf("[MyJava CLI] Compressed Bundled JRE Archive: %.2f MB%n",
+                    Files.size(rtZip) / (1024.0 * 1024.0));
+        }
+
+        String runtimeExtractBlock = hasRuntime ? """
+                $rtTarget = Join-Path $target 'runtime'
+                if (Test-Path $rtTarget) { Remove-Item -Recurse -Force $rtTarget }
+                Add-Type -AssemblyName System.IO.Compression.FileSystem
+                [System.IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path '.\\runtime.zip').Path, $rtTarget)
+                """ : "";
 
         String installPs1 = """
                 $ErrorActionPreference = 'Stop'
@@ -167,6 +273,7 @@ public final class MyJavaPackager {
                 Copy-Item -Force '.\\MyJavaStudio.exe' (Join-Path $target 'MyJavaStudio.exe')
                 Copy-Item -Force '.\\MyJavaStudio.jar' (Join-Path $appSub 'MyJavaStudio.jar')
                 Copy-Item -Force '.\\myjava.ico' (Join-Path $appSub 'myjava.ico')
+                """ + runtimeExtractBlock + """
 
                 # Create Start Menu & Desktop shortcuts
                 $wsh = New-Object -ComObject WScript.Shell
@@ -191,6 +298,10 @@ public final class MyJavaPackager {
                 """;
         Files.writeString(stage.resolve("install.ps1"), installPs1, StandardCharsets.UTF_8);
 
+        String extraFileRef = hasRuntime ? "%FILE4%=\n" : "";
+        String extraFileDef = hasRuntime ? "FILE4=\"runtime.zip\"\n" : "";
+        String friendly = hasRuntime ? "MyJava Studio Setup (Standalone JRE 25 Included)" : "MyJava Studio Setup";
+
         String sed = """
                 [Version]
                 Class=IEXPRESS
@@ -208,7 +319,7 @@ public final class MyJavaPackager {
                 DisplayLicense=
                 FinishMessage=MyJava Studio has been installed successfully!
                 TargetName=%s
-                FriendlyName=MyJava Studio Setup
+                FriendlyName=%s
                 AppLaunched=powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1
                 PostInstallCmd=<None>
                 AdminQuietInstCmd=
@@ -221,12 +332,12 @@ public final class MyJavaPackager {
                 %%FILE1%%=
                 %%FILE2%%=
                 %%FILE3%%=
-                [Strings]
+                %s[Strings]
                 FILE0="MyJavaStudio.exe"
                 FILE1="MyJavaStudio.jar"
                 FILE2="myjava.ico"
                 FILE3="install.ps1"
-                """.formatted(setupOut.toAbsolutePath(), stage.toAbsolutePath());
+                %s""".formatted(setupOut.toAbsolutePath(), friendly, stage.toAbsolutePath(), extraFileRef, extraFileDef);
 
         Path sedFile = stage.resolve("setup.sed");
         Files.writeString(sedFile, sed.replace("\n", "\r\n"), StandardCharsets.ISO_8859_1);
@@ -234,11 +345,56 @@ public final class MyJavaPackager {
         Process p = new ProcessBuilder("iexpress.exe", "/N", "/Q", sedFile.toAbsolutePath().toString())
                 .inheritIO().start();
         p.waitFor();
-        // Clean up temporary staging directory
-        try (var stream = Files.walk(stage)) {
-            stream.sorted(java.util.Comparator.reverseOrder()).forEach(path -> {
+        deleteTree(stage);
+    }
+
+    private static void zipDirectory(Path sourceDir, Path zipFile) throws IOException {
+        try (ZipOutputStream zos = new ZipOutputStream(Files.newOutputStream(zipFile))) {
+            zos.setLevel(Deflater.BEST_COMPRESSION);
+            byte[] buf = new byte[65536];
+            try (var stream = Files.walk(sourceDir)) {
+                for (Path p : stream.toList()) {
+                    if (!Files.isRegularFile(p)) continue;
+                    String entryName = sourceDir.relativize(p).toString().replace('\\', '/');
+                    zos.putNextEntry(new ZipEntry(entryName));
+                    try (InputStream in = Files.newInputStream(p)) {
+                        int n;
+                        while ((n = in.read(buf)) > 0) zos.write(buf, 0, n);
+                    }
+                    zos.closeEntry();
+                }
+            }
+        }
+    }
+
+    private static void copyTree(Path src, Path dst) throws IOException {
+        try (var stream = Files.walk(src)) {
+            for (Path p : stream.toList()) {
+                Path target = dst.resolve(src.relativize(p));
+                if (Files.isDirectory(p)) {
+                    Files.createDirectories(target);
+                } else {
+                    Files.createDirectories(target.getParent());
+                    Files.copy(p, target, StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
+        }
+    }
+
+    private static void deleteTree(Path dir) throws IOException {
+        if (!Files.exists(dir)) return;
+        try (var stream = Files.walk(dir)) {
+            stream.sorted(Comparator.reverseOrder()).forEach(path -> {
                 try { Files.deleteIfExists(path); } catch (IOException ignored) {}
             });
+        }
+    }
+
+    private static long directorySize(Path dir) throws IOException {
+        try (var stream = Files.walk(dir)) {
+            return stream.filter(Files::isRegularFile).mapToLong(p -> {
+                try { return Files.size(p); } catch (IOException e) { return 0L; }
+            }).sum();
         }
     }
 
