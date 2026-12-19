@@ -127,6 +127,70 @@ public record Theme(
             FontSpec.mono(13f)
     );
 
-    public static Theme light() { return LIGHT; }
-    public static Theme dark()  { return DARK; }
+    private static final Theme ROSE = LIGHT.withNameAndCanvas(
+            "Rose", Color.hex("#FCFCFA"), Color.hex("#FFFFFF"), Color.hex("#F6F5F3"),
+            Color.hex("#E8E6E1"), Color.hex("#D4D1C9")
+    ).withAccent(Color.hex("#E11D48"));
+
+    private static final Theme EMERALD = LIGHT.withNameAndCanvas(
+            "Emerald", Color.hex("#F3FAF7"), Color.hex("#FFFFFF"), Color.hex("#E6F4EE"),
+            Color.hex("#D2E9DF"), Color.hex("#B2D8C8")
+    ).withAccent(Color.hex("#059669"));
+
+    private static final Theme OCEAN_DARK = DARK.withNameAndCanvas(
+            "Ocean Dark", Color.hex("#07131E"), Color.hex("#0E1D2D"), Color.hex("#162A3F"),
+            Color.hex("#1F3B57"), Color.hex("#2F557A")
+    ).withAccent(Color.hex("#0EA5E9"));
+
+    private static final Theme HIGH_CONTRAST = new Theme(
+            "High Contrast", true,
+            Color.hex("#000000"), Color.hex("#0D0D0D"), Color.hex("#171717"), Color.hex("#1F1F1F"),
+            Color.hex("#FFFFFF"), Color.hex("#FFFF00"),
+            Color.hex("#FFFFFF"), Color.hex("#F1F5F9"), Color.hex("#CBD5E1"), Color.hex("#000000"),
+            Color.hex("#FACC15"), Color.hex("#FDE047"), Color.hex("#EAB308"), Color.hex("#422006"),
+            Color.hex("#4ADE80"), Color.hex("#052E16"), Color.hex("#FBBF24"), Color.hex("#451A03"),
+            Color.hex("#FB7185"), Color.hex("#F43F5E"), Color.hex("#4C0519"),
+            Color.hex("#FACC15"), Color.hex("#000000CC"), Color.hex("#FACC1555"),
+            CornerRadius.all(6f), CornerRadius.all(10f), CornerRadius.all(14f),
+            BoxShadow.NONE, BoxShadow.NONE, BoxShadow.NONE,
+            FontSpec.of(14f, FontSpec.WEIGHT_MEDIUM), FontSpec.of(12f, FontSpec.WEIGHT_MEDIUM),
+            FontSpec.of(17f, FontSpec.WEIGHT_BOLD), FontSpec.of(22f, FontSpec.WEIGHT_BOLD),
+            FontSpec.mono(13f)
+    );
+
+    public Theme withAccent(Color accent) {
+        Color hover = isDark ? accent.lighten(0.14f) : accent.darken(0.10f);
+        Color active = isDark ? accent.darken(0.10f) : accent.darken(0.20f);
+        Color soft = isDark ? accent.withAlpha(0.22f) : accent.withAlpha(0.11f);
+        Color ring = accent.withAlpha(0.45f);
+        Color sel = accent.withAlpha(isDark ? 0.34f : 0.20f);
+        return new Theme(
+                name, isDark, canvasBg, surface, surfaceElevated, surfaceMuted, border, borderStrong,
+                textPrimary, textSecondary, textMuted, textOnPrimary,
+                accent, hover, active, soft,
+                success, successSoft, warning, warningSoft, danger, dangerHover, dangerSoft,
+                ring, overlayBackdrop, sel,
+                radiusSm, radiusMd, radiusLg, shadowSm, shadowMd, shadowLg,
+                fontBody, fontSmall, fontHeading, fontTitle, fontMono
+        );
+    }
+
+    private Theme withNameAndCanvas(String newName, Color bg, Color surf, Color muted, Color bdr, Color bdrStrong) {
+        return new Theme(
+                newName, isDark, bg, surf, surf, muted, bdr, bdrStrong,
+                textPrimary, textSecondary, textMuted, textOnPrimary,
+                primary, primaryHover, primaryActive, primarySoft,
+                success, successSoft, warning, warningSoft, danger, dangerHover, dangerSoft,
+                focusRing, overlayBackdrop, selectionBg,
+                radiusSm, radiusMd, radiusLg, shadowSm, shadowMd, shadowLg,
+                fontBody, fontSmall, fontHeading, fontTitle, fontMono
+        );
+    }
+
+    public static Theme light()        { return LIGHT; }
+    public static Theme rose()         { return ROSE; }
+    public static Theme emerald()      { return EMERALD; }
+    public static Theme dark()         { return DARK; }
+    public static Theme oceanDark()    { return OCEAN_DARK; }
+    public static Theme highContrast() { return HIGH_CONTRAST; }
 }

@@ -30,6 +30,14 @@
                     <executable>java</executable>
                     <arguments>
                         <argument>--enable-native-access=ALL-UNNAMED</argument>
+                        <argument>-XX:+UseSerialGC</argument>
+                        <argument>-XX:+UseCompactObjectHeaders</argument>
+                        <argument>-Xms8m</argument>
+                        <argument>-Xmx64m</argument>
+                        <argument>-XX:MinHeapFreeRatio=5</argument>
+                        <argument>-XX:MaxHeapFreeRatio=15</argument>
+                        <argument>-XX:ReservedCodeCacheSize=24m</argument>
+                        <argument>-XX:TieredStopAtLevel=1</argument>
                         <argument>-Dmyjava.backend=${myjava.backend}</argument>
                         <argument>-classpath</argument>
                         <classpath/>

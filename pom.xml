@@ -19,6 +19,7 @@
         <module>myjava-ui</module>
         <module>myjava-test</module>
         <module>myjava-demo</module>
+        <module>myjava-cli</module>
     </modules>
 
     <properties>

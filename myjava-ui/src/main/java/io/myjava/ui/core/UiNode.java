@@ -144,7 +144,7 @@ public abstract class UiNode {
             sceneNode.setChildren(List.of());
             return sceneNode;
         }
-        RecordingCanvas rec = new RecordingCanvas();
+        RecordingCanvas rec = ctx.recorder();
         paint(rec, ctx);
         sceneNode.setDisplayList(rec.finish());
 

@@ -387,15 +387,12 @@ public final class D2DCanvas implements Canvas {
         if (eff.isTransparent()) return;
 
         boolean wrap = Float.isFinite(shapedText.maxWidth()) && shapedText.maxWidth() > 0f && shapedText.maxWidth() < 1_000_000f;
-        MemorySegment layout = textShaper.createTextLayout(
+        MemorySegment layout = textShaper.getOrCreateCachedLayout(
                 shapedText.text(), shapedText.font(), shapedText.maxWidth(), shapedText.align(), wrap);
         try {
             setBrushColor(eff);
             mhDrawTextLayout.invokeExact(dc, packPoint(x, y), layout, solidBrush, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT);
-        } catch (Throwable ignored) {
-        } finally {
-            ComSupport.release(layout);
-        }
+        } catch (Throwable ignored) {}
     }
 
     private void popNativeClip() {

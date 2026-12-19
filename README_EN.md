@@ -1,90 +1,84 @@
 <p align="center">
-  <img src="docs/logo.svg" alt="MyJava Logo" width="88" height="88" />
+  <img src="docs/logo.svg" alt="MyJava Logo" width="84" height="84" />
 </p>
 
 <h1 align="center">MyJava</h1>
 
 <p align="center">
-  <strong>A pure Java 25, GPU-native desktop UI framework — zero JNI, no WebView, zero frames when idle.</strong>
+  <strong>Pure Java 25 GPU-Native Desktop UI Framework</strong><br />
+  Zero JNI · No WebView · 0 Core Runtime Deps · 55+ Native Widgets · Idle: Zero Frames · 86 MB Private RAM · One-Click .exe / Setup
 </p>
 
 <p align="center">
-  <code>Java-first</code> · <code>GPU-native</code> · <code>No WebView</code> · <code>Zero JNI</code> · <code>Idle: zero frames</code> · <code>0 runtime deps</code>
+  <a href="https://ezreal-byte.github.io/myjava/"><strong>Official Website (Live)</strong></a> ·
+  <a href="README.md"><strong>简体中文 README</strong></a>
 </p>
 
 <p align="center">
-  <a href="README.md">简体中文</a> | <strong>English</strong> ·
-  <a href="https://ezreal-byte.github.io/myjava/"><strong>🌐 Official Website</strong></a> ·
-  <a href="#quickstart"><strong>🚀 Quickstart</strong></a> ·
-  <a href="#architecture"><strong>📐 Architecture</strong></a>
+  <img src="docs/demo-gpu.png" alt="MyJava Studio Windows 11 Direct3D 11 GPU Left-Sidebar Component Library" width="94%" />
+</p>
+
+<p align="center">
+  <img src="docs/demo-forms.png" alt="MyJava Forms, OTP, Rating & DatePicker Capture" width="46%" />
+  <img src="docs/demo-dark.png" alt="MyJava Ocean Dark Theme & Live English Locale Capture" width="46%" />
 </p>
 
 ---
 
-**MyJava** is a standalone native desktop application framework written in pure **Java 25 LTS** using the finalized **Foreign Function & Memory (FFM) API (`java.lang.foreign`)**.
+## Highlights
 
-MyJava handles native windowing (including custom frameless title bars), input, DirectWrite text shaping & IME, focus traversal, keymaps, Flexbox layout, 22+ native-drawn components, retained-scene GPU rendering, accessibility trees, and no-window headless testing — while your application stays focused purely on business logic.
-
-<p align="center">
-  <img src="docs/demo-gpu.png" alt="MyJava Studio — Windows 11 Direct3D 11 + Direct2D + DirectWrite GPU Capture" width="920" />
-</p>
-
----
-
-## Key Features
-
-- **Java-first, zero boilerplate**: Declare your entire UI tree, reactive state (`Signal<T>` / `Computed<T>`), theme tokens, focus rules, and keyboard shortcuts in plain Java 25. No XML, no FXML, no CSS runtime, no JavaScript bridge.
-- **Direct system APIs via JDK 25 FFM (Zero JNI)**: Calls `user32`, `gdi32`, `imm32`, `dwmapi`, `d3d11`, `dxgi`, `d2d1`, `dwrite`, and `uiautomationcore` directly from Java with **zero C glue code** and **zero external runtime JARs**.
-- **GPU-native with built-in CPU fallback**: Renders directly onto a hardware **Direct3D 11 + DXGI Flip-Model SwapChain + Direct2D 1.1 + DirectWrite** pipeline on Windows 11, and falls back (or switches via `-Dmyjava.backend=cpu`) to a built-in pure-Java SDF **CPU rasterizer**.
-- **Idle: zero frames**: Retained `SceneNode`s cache immutable `DisplayList`s and track dirty damage regions (`DamageTracker`). When nothing changes and no animation is active, the Win32 event loop sleeps inside `GetMessageW` — consuming **0% CPU and 0 GPU frames**.
-- **Custom frameless title bar out of the box**: `.customTitleBar(true)` + `titleBar(left, center, right)` replaces default OS chrome while preserving Windows 11 DWM rounded corners, drop shadows, Aero Snap dragging (`HTCAPTION`), double-click maximize, and 8-edge resize borders (`WM_NCHITTEST`).
-- **Accessibility-first & Headless-testable**: Every frame produces an immutable `A11yTree` + incremental `A11yTreeDiff` bridged to Windows UI Automation (`WM_GETOBJECT`), and `myjava-test` runs full JUnit 5 UI tests **without opening any OS window**.
+- **Pure Java 25 FFM Cross-Platform Backends (Zero JNI / Zero C Glue)**:
+  - **Windows**: `Win32` + `Direct3D 11` + `Direct2D 1.1` + `DirectWrite` (ClearType shaping + bounded LRU COM cache) + `DWM` custom frameless title bar + `UI Automation` COM bridge.
+  - **macOS**: `Cocoa (libobjc objc_msgSend)` + `Metal (CAMetalLayer)` + `CoreText` + `NSAccessibility` pure-Java FFM backend.
+  - **Linux**: `XCB (libxcb)` + `Vulkan (libvulkan)` + `Pango/Cairo` + `AT-SPI` pure-Java FFM backend.
+  - **No-GPU Fallback**: Built-in pure-Java anti-aliased SDF CPU software rasterizer (`-Dmyjava.backend=cpu`).
+- **Idle: Zero Frames**: When no `Signal` changes and no animation runs, the native event loop sleeps (`GetMessageW` / `nextEventMatchingMask` / `xcb_wait_for_event`) at **0% CPU and 0 GPU frames**.
+- **55+ Native GPU Components**: Showcased in a Left-Sidebar Component Library Studio spanning Buttons & Actions, Rich Forms (`FormField`, `TextInput`, `SearchInput`, `NumberInput`, `OtpInput`, `RangeSlider`, `Rating`, `ColorPicker`, `DatePicker`), `SplitPane`, `Accordion`, sortable `Table`, `TreeView`, 200-item virtualized `ListView`, `BarChart`, `Sparkline`, `Timeline`, `Drawer`, `ToastHost`, `Popover`, `Tooltip`, and `Ctrl+K` `CommandPalette`.
+- **Real UTF-8 `.properties` I18n & 6-Preset `ThemeManager`**:
+  - Reactive `Signal<Locale>` switching (`zh_CN`, `en_US`, `ja_JP`) with `{0}` parameter formatting and zero restart.
+  - 6 curated presets (`LIGHT`, `ROSE`, `EMERALD`, `DARK`, `OCEAN_DARK`, `HIGH_CONTRAST`) + live `withAccent(Color)`.
+- **Engineered for Low Memory**: SerialGC + JDK 25 `UseCompactObjectHeaders` + DirectWrite LRU cache + reusable `RecordingCanvas` cut Private Commit by **86.8%**.
+- **One-Stop Packaging (`myjava-cli`)**: Builds a 513 KB zero-dep Fat JAR, vector `.ico`, 13.5 KB native Windows GUI `MyJavaStudio.exe`, and 676 KB standalone `MyJavaStudio-Setup.exe` installer, plus macOS `.app/.dmg` and Linux `.AppImage/.deb` scripts.
+- **Headless JUnit 5 Testing (`myjava-test`)**: Full accessibility-tree E2E tests and `assertIdleZeroFrames()` with zero native windows.
 
 ---
 
-## Architecture
+## Measured Memory Benchmark (Live Windows 11 GPU Window)
 
-```text
-Your Application                         MYJAVA FRAMEWORK (Pure Java 25)                    Operating System
-────────────────                         ───────────────────────────────                    ────────────────
-┌─────────────────────────┐              ┌─────────────────────────────────────────┐        ┌─────────────────────────────────┐
-│ Java app                │              │ myjava-gfx                              │        │ Windows (Implemented via FFM)   │
-│ ui · 22+ components     │   Declare    │ Canvas · Retained scene · Text shaping  │ Direct │ Win32 · Direct3D 11 · Direct2D  │
-│ Theme · Focus · Keymap  │  UI in Java  │ Idle: zero frames                       │ system │ DirectWrite · DWM · UIA         │
-│ Custom TitleBar · Logo  │ ───────────▶ ├──────────────┬───────────┬──────────────┤  APIs  ├─────────────────────────────────┤
-├─────────────────────────┤              │ Native window│ Headless  │ CPU Raster   │ ◀────▶ │ macOS (SPI Reserved)            │
-│ mvn test (JUnit 5)      │              ├──────────────┴───────────┴──────────────┤        │ Cocoa · Metal · CoreText        │
-│ No window needed        │              │ myjava-a11y (Accessibility tree)        │        ├─────────────────────────────────┤
-└─────────────────────────┘              │ UI Automation · NSA11y SPI · AT-SPI SPI │        │ Linux (SPI Reserved)            │
-                                         └─────────────────────────────────────────┘        │ XCB · Vulkan · Pango / Cairo    │
-                                                                                            ├─────────────────────────────────┤
-                                                                                            │ No GPU (Implemented)            │
-                                                                                            │ Built-in Java CPU rasterizer    │
-                                                                                            └─────────────────────────────────┘
-```
+| Metric | Default JDK 25 JVM | Tuned MyJava Studio (55+ Widgets) | Reduction |
+| --- | --- | --- | --- |
+| **Private Commit** | 654.6 MB | **86.1 MB** | **-86.8%** |
+| **Working Set** | 187.2 MB | **106.9 MB** | **-42.9%** |
+| **Live JVM Heap Used** | ~42 MB | **3.5 – 5.4 MB** | **-88%** |
+| **Zero-Dep Fat JAR** | — | **512.9 KB** | 0 runtime JARs |
 
 ---
 
 ## Quickstart
 
-**Requirements**: **JDK 25 LTS** + **Maven 3.6+**.
+> Requirements: **JDK 25 LTS** and **Maven 3.6+** — no C/C++ toolchain needed.
 
 ```powershell
-# 1. Run full no-window test suite + Windows FFM smoke tests
+# 1. Run full 7-module headless test suite & Win32 FFM smoke tests
 mvn clean test
 
-# 2. Launch bilingual Showcase Demo (Direct3D 11 + Direct2D + DirectWrite GPU)
+# 2. Launch the 55+ Component Library Studio on Direct3D 11 GPU
 mvn -pl myjava-demo exec:java
 
-# 3. Launch with built-in Pure-Java CPU Rasterizer (No-GPU fallback)
-mvn -pl myjava-demo exec:java -Dmyjava.backend=cpu
+# 3. Package standalone Windows .exe & Setup.exe installer into dist/
+mvn -pl myjava-cli exec:java
 
-# 4. Preview bilingual official website locally
-jwebserver -p 8080 -d website
+# 4. Optional: Force pure-Java CPU SDF software rasterizer
+mvn -pl myjava-demo exec:java "-Dmyjava.backend=cpu"
 ```
 
----
+### macOS & Linux Packaging
+
+```bash
+./packaging/package-macos.sh   # Builds .app bundle & .dmg
+./packaging/package-linux.sh   # Builds AppDir / .AppImage & .deb
+```
 
 ## License
 
-Apache-2.0
+MIT License

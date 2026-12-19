@@ -1,5 +1,6 @@
 package io.myjava.ui.core;
 
+import io.myjava.gfx.canvas.RecordingCanvas;
 import io.myjava.gfx.scene.FrameScheduler;
 import io.myjava.gfx.text.TextShaper;
 import io.myjava.platform.Clipboard;
@@ -27,6 +28,7 @@ public final class UiContext {
 
     private UiNode hoveredNode;
     private UiNode activeNode;
+    private final RecordingCanvas sharedRecorder = new RecordingCanvas();
     private final List<OverlayEntry> overlays = new ArrayList<>();
 
     public record OverlayEntry(UiNode owner, UiNode popup) {}
@@ -83,6 +85,11 @@ public final class UiContext {
         if (window != null) {
             window.setImePosition(x, y);
         }
+    }
+
+    public RecordingCanvas recorder() {
+        sharedRecorder.reset();
+        return sharedRecorder;
     }
 
     public void clearOverlays() {

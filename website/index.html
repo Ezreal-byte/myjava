@@ -70,11 +70,16 @@
       <div class="showcase-shell">
         <div class="showcase-meta">
           <span class="meta-dot"></span>
-          <span data-i18n="showcase.meta">Windows 11 实机渲染截图 · 自定义无边框顶部操作栏 · Win32 + Direct3D 11 + Direct2D 1.1 + DirectWrite (125% HiDPI)</span>
-          <span class="pill pill-green pill-xs" data-i18n="showcase.badge">GPU 实机截图</span>
+          <span data-i18n="showcase.meta">Windows 11 实机渲染截图 · 左侧导航 UI 组件库 Studio · Win32 + Direct3D 11 + Direct2D + DirectWrite</span>
+          <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
+            <button class="filter-pill active" data-shot="assets/demo-gpu.png" data-i18n="shot.overview" type="button" style="padding:3px 10px;font-size:12px">概览与主题</button>
+            <button class="filter-pill" data-shot="assets/demo-forms.png" data-i18n="shot.forms" type="button" style="padding:3px 10px;font-size:12px">表单与日历</button>
+            <button class="filter-pill" data-shot="assets/demo-dark.png" data-i18n="shot.dark" type="button" style="padding:3px 10px;font-size:12px">暗黑 · EN</button>
+          </div>
         </div>
         <div class="showcase-frame">
           <img
+            id="showcase-img"
             src="assets/demo-gpu.png"
             alt="MyJava Studio 原生 Windows 11 Direct3D 11 GPU 实机渲染截图"
             class="showcase-img"
@@ -87,22 +92,22 @@
         <div class="metric-card">
           <span class="metric-kicker" data-i18n="metric.idle.k">静置渲染开销</span>
           <strong class="metric-num c-green" data-i18n="metric.idle.v">0 帧</strong>
-          <span class="metric-sub" data-i18n="metric.idle.s">阻塞于 Win32 GetMessageW，静置 0% CPU</span>
+          <span class="metric-sub" data-i18n="metric.idle.s">阻塞于系统事件循环，静置 0% CPU</span>
         </div>
         <div class="metric-card">
-          <span class="metric-kicker" data-i18n="metric.ffm.k">原生系统调用</span>
-          <strong class="metric-num c-blue">Java 25 FFM</strong>
-          <span class="metric-sub" data-i18n="metric.ffm.s">纯 Java 直调 COM / Win32，零 JNI 胶水</span>
+          <span class="metric-kicker" data-i18n="metric.mem.k">实测私有内存</span>
+          <strong class="metric-num c-blue">86.1 MB</strong>
+          <span class="metric-sub" data-i18n="metric.mem.s">较基线降 86.8% · 活跃堆仅 ~3.8 MB</span>
         </div>
         <div class="metric-card">
           <span class="metric-kicker" data-i18n="metric.deps.k">核心运行时依赖</span>
           <strong class="metric-num c-rose">0 JARs</strong>
-          <span class="metric-sub" data-i18n="metric.deps.s">核心 5 模块零第三方运行时依赖</span>
+          <span class="metric-sub" data-i18n="metric.deps.s">Java 25 FFM 直调 Win32/macOS/Linux</span>
         </div>
         <div class="metric-card">
-          <span class="metric-kicker" data-i18n="metric.ui.k">内置组件与窗口栏</span>
-          <strong class="metric-num c-purple" data-i18n="metric.ui.v">22+ 组件</strong>
-          <span class="metric-sub" data-i18n="metric.ui.s">含自定义顶部栏、矢量 Logo 与无障碍树</span>
+          <span class="metric-kicker" data-i18n="metric.ui.k">原生组件与打包</span>
+          <strong class="metric-num c-purple" data-i18n="metric.ui.v">55+ 组件</strong>
+          <span class="metric-sub" data-i18n="metric.ui.s">三语 i18n · 6 主题 · 一键 .exe / Setup</span>
         </div>
       </div>
     </section>
@@ -135,8 +140,8 @@
                 <strong data-i18n="arch.nodeApp">Java 桌面应用</strong>
               </div>
               <div class="arch-pills">
-                <span class="tag tag-purple" data-i18n="arch.tagUi">ui · 22+ 原生组件</span>
-                <span class="tag tag-amber" data-i18n="arch.tagTheme">主题 · 焦点 · 快捷键 · 顶栏</span>
+                <span class="tag tag-purple" data-i18n="arch.tagUi">ui · 55+ 原生组件</span>
+                <span class="tag tag-amber" data-i18n="arch.tagTheme">i18n · 6 主题 · 焦点 · 顶栏</span>
               </div>
             </button>
 
@@ -227,20 +232,20 @@
             <button class="arch-card" data-arch="macos" type="button">
               <div class="arch-card-head">
                 <span class="arch-badge b-neutral">⌘</span>
-                <strong data-i18n="arch.nodeMac">macOS（SPI 预留）</strong>
+                <strong data-i18n="arch.nodeMac">macOS（FFM 后端已实现）</strong>
               </div>
               <div class="arch-pills">
-                <span class="tag tag-purple">Cocoa · Metal · CoreText</span>
+                <span class="tag tag-purple">Cocoa · Metal · CoreText · NSAccessibility</span>
               </div>
             </button>
 
             <button class="arch-card" data-arch="linux" type="button">
               <div class="arch-card-head">
                 <span class="arch-badge b-amber">🐧</span>
-                <strong data-i18n="arch.nodeLinux">Linux（SPI 预留）</strong>
+                <strong data-i18n="arch.nodeLinux">Linux（FFM 后端已实现）</strong>
               </div>
               <div class="arch-pills">
-                <span class="tag tag-amber">XCB · Vulkan · Pango / Cairo</span>
+                <span class="tag tag-amber">XCB · Vulkan · Pango / Cairo · AT-SPI</span>
               </div>
             </button>
 
@@ -272,7 +277,7 @@
           </div>
           <div class="tool-item">
             <span class="tool-icon c-amber">✦</span>
-            <div><strong>jlink / jpackage</strong><span data-i18n="tool.pkg">独立桌面包分发</span></div>
+            <div><strong>myjava-cli</strong><span data-i18n="tool.pkg">一键 .exe / Setup / .dmg / .deb</span></div>
           </div>
         </div>
       </div>
@@ -353,16 +358,16 @@
     <section id="components" class="section container">
       <div class="section-center">
         <span class="eyebrow" data-i18n="comp.eyebrow">内置组件生态</span>
-        <h2 data-i18n="comp.title">22+ 现代原生自绘组件</h2>
-        <p data-i18n="comp.desc">覆盖自定义顶部操作栏、品牌 Logo、完整表单输入、弹性布局、虚拟化列表与焦点锁定弹窗。</p>
+        <h2 data-i18n="comp.title">55+ 现代原生自绘组件</h2>
+        <p data-i18n="comp.desc">覆盖自定义顶栏、左侧导航、完整表单与日历、数据表格、树形目录、矢量图表、抽屉与全局命令面板。</p>
       </div>
 
       <div class="filter-bar" role="tablist">
-        <button class="filter-pill active" data-filter="all" data-i18n="comp.f.all" type="button">全部 (22)</button>
+        <button class="filter-pill active" data-filter="all" data-i18n="comp.f.all" type="button">全部组件 (55+)</button>
         <button class="filter-pill" data-filter="chrome" data-i18n="comp.f.chrome" type="button">窗口与品牌</button>
-        <button class="filter-pill" data-filter="layout" data-i18n="comp.f.layout" type="button">布局与容器</button>
-        <button class="filter-pill" data-filter="input" data-i18n="comp.f.input" type="button">表单与交互</button>
-        <button class="filter-pill" data-filter="display" data-i18n="comp.f.display" type="button">展示与状态</button>
+        <button class="filter-pill" data-filter="input" data-i18n="comp.f.input" type="button">表单与高级输入</button>
+        <button class="filter-pill" data-filter="layout" data-i18n="comp.f.layout" type="button">布局与展示</button>
+        <button class="filter-pill" data-filter="data" data-i18n="comp.f.data" type="button">数据与图表</button>
         <button class="filter-pill" data-filter="nav" data-i18n="comp.f.nav" type="button">导航与弹层</button>
       </div>
 
@@ -427,10 +432,10 @@
           <div class="qs-item">
             <span class="qs-num">03</span>
             <div class="qs-content">
-              <strong data-i18n="qs.s3">切换内置纯 Java CPU 光栅化器（无 GPU 降级模式）</strong>
+              <strong data-i18n="qs.s3">一键打包 Windows 原生 .exe 启动器与 Setup.exe 安装包</strong>
               <div class="qs-cmd">
-                <code>mvn -pl myjava-demo exec:java -Dmyjava.backend=cpu</code>
-                <button class="copy-btn" data-copy="mvn -pl myjava-demo exec:java -Dmyjava.backend=cpu" data-i18n="common.copy" type="button">复制</button>
+                <code>mvn -pl myjava-cli exec:java</code>
+                <button class="copy-btn" data-copy="mvn -pl myjava-cli exec:java" data-i18n="common.copy" type="button">复制</button>
               </div>
             </div>
           </div>
@@ -455,6 +460,7 @@
         <span>myjava-ui</span>
         <span>myjava-test</span>
         <span>myjava-demo</span>
+        <span>myjava-cli</span>
       </div>
     </div>
   </footer>

@@ -18,25 +18,27 @@ const I18N = {
     "hero.ctaArch": "查看分层架构",
     "common.copy": "复制",
     "common.copied": "已复制 ✓",
-    "showcase.meta": "Windows 11 实机渲染截图 · 自定义无边框顶部操作栏 · Win32 + Direct3D 11 + Direct2D 1.1 + DirectWrite (125% HiDPI)",
-    "showcase.badge": "GPU 实机截图",
+    "showcase.meta": "Windows 11 实机渲染截图 · 左侧导航 UI 组件库 Studio · Win32 + Direct3D 11 + Direct2D + DirectWrite",
+    "shot.overview": "概览与主题",
+    "shot.forms": "表单与日历",
+    "shot.dark": "暗黑 · EN",
     "metric.idle.k": "静置渲染开销",
     "metric.idle.v": "0 帧",
-    "metric.idle.s": "阻塞于 Win32 GetMessageW，静置 0% CPU",
-    "metric.ffm.k": "原生系统调用",
-    "metric.ffm.s": "纯 Java 直调 COM / Win32，零 JNI 胶水",
+    "metric.idle.s": "阻塞于系统事件循环，静置 0% CPU",
+    "metric.mem.k": "实测私有内存",
+    "metric.mem.s": "较基线降 86.8% · 活跃堆仅 ~3.8 MB",
     "metric.deps.k": "核心运行时依赖",
-    "metric.deps.s": "核心 5 模块零第三方运行时依赖",
-    "metric.ui.k": "内置组件与窗口栏",
-    "metric.ui.v": "22+ 组件",
-    "metric.ui.s": "含自定义顶部栏、矢量 Logo 与无障碍树",
+    "metric.deps.s": "Java 25 FFM 直调 Win32/macOS/Linux",
+    "metric.ui.k": "原生组件与打包",
+    "metric.ui.v": "55+ 组件",
+    "metric.ui.s": "三语 i18n · 6 主题 · 一键 .exe / Setup",
     "arch.eyebrow": "分层架构",
     "arch.title": "MyJava 框架架构",
-    "arch.desc": "点击下方任意模块查看对应的 Maven 子模块与核心源码类：上层纯 Java 声明式 UI，中层保留场景图与无障碍树，底层零 JNI 直调系统 API。",
+    "arch.desc": "点击下方任意模块查看对应的 Maven 子模块与核心源码类：上层纯 Java 声明式 UI，中层保留场景图与无障碍树，底层零 JNI 直调三平台系统 API。",
     "arch.colApp": "你的应用层",
     "arch.nodeApp": "Java 桌面应用",
-    "arch.tagUi": "ui · 22+ 原生组件",
-    "arch.tagTheme": "主题 · 焦点 · 快捷键 · 顶栏",
+    "arch.tagUi": "ui · 55+ 原生组件",
+    "arch.tagTheme": "i18n · 6 主题 · 焦点 · 顶栏",
     "arch.nodeTest": "mvn test 自动化测试",
     "arch.tagNoWin": "无需打开窗口",
     "arch.arrowLeft": "纯 Java<br />声明 UI",
@@ -54,15 +56,15 @@ const I18N = {
     "arch.arrowRight": "直调系统<br />原生 API",
     "arch.colOs": "操作系统后端",
     "arch.nodeWin": "Windows（已完整实现）",
-    "arch.nodeMac": "macOS（SPI 预留）",
-    "arch.nodeLinux": "Linux（SPI 预留）",
+    "arch.nodeMac": "macOS（FFM 后端已实现）",
+    "arch.nodeLinux": "Linux（FFM 后端已实现）",
     "arch.nodeNoGpu": "无 GPU 降级（已实现）",
     "arch.tagCpu": "内置纯 Java CPU 光栅化器",
     "arch.coreFiles": "核心实现类",
     "tool.ui": "流畅 Java 声明式 DSL",
-    "tool.plat": "零 JNI FFM 后端",
+    "tool.plat": "零 JNI FFM 三平台",
     "tool.test": "免窗口 JUnit 5 驱动",
-    "tool.pkg": "独立桌面包分发",
+    "tool.pkg": "一键 .exe / Setup / .dmg / .deb",
     "play.eyebrow": "声明式 JAVA DSL",
     "play.title": "像写现代原生代码一样构建桌面界面",
     "play.desc": "没有 XML 模板，没有 CSS 运行时开销。类型安全、IDE 全自动补全，结合细粒度 <code>Signal&lt;T&gt;</code> 按需驱动单帧重绘。",
@@ -78,24 +80,24 @@ const I18N = {
     "sim.sliderLabel": "构建进度 (<code>Slider → ProgressBar</code>)",
     "sim.footer": "事件循环状态：<strong>静置休眠（0% CPU · 0 GPU 帧）</strong>",
     "comp.eyebrow": "内置组件生态",
-    "comp.title": "22+ 现代原生自绘组件",
-    "comp.desc": "覆盖自定义顶部操作栏、品牌 Logo、完整表单输入、弹性布局、虚拟化列表与焦点锁定弹窗。",
-    "comp.f.all": "全部 (22)",
+    "comp.title": "55+ 现代原生自绘组件",
+    "comp.desc": "覆盖自定义顶栏、左侧导航、完整表单与日历、数据表格、树形目录、矢量图表、抽屉与全局命令面板。",
+    "comp.f.all": "全部组件 (55+)",
     "comp.f.chrome": "窗口与品牌",
-    "comp.f.layout": "布局与容器",
-    "comp.f.input": "表单与交互",
-    "comp.f.display": "展示与状态",
+    "comp.f.input": "表单与高级输入",
+    "comp.f.layout": "布局与展示",
+    "comp.f.data": "数据与图表",
     "comp.f.nav": "导航与弹层",
     "cmp.eyebrow": "技术定位对比",
     "cmp.title": "纯 Java 桌面框架的现代演进",
-    "cmp.desc": "对比 WebView/Electron 封装与传统 Swing/JavaFX，MyJava 追求更薄的系统抽象与更低的静置开销。",
+    "cmp.desc": "对比 WebView/Electron 封装与传统 Swing/JavaFX，MyJava 追求更薄的系统抽象、更低内存与零静置开销。",
     "cmp.h.dim": "对比维度",
     "qs.eyebrow": "快速上手",
-    "qs.title": "三条命令即可运行 MyJava",
+    "qs.title": "三条命令完成测试、运行与打包",
     "qs.desc": "仅需 <strong>JDK 25 LTS</strong> 与 <strong>Maven</strong>，无需额外安装 C/C++ 工具链。",
-    "qs.s1": "运行全部免窗口测试与 Windows FFM 实机冒烟测试",
-    "qs.s2": "启动自定义顶部栏 + Direct3D 11 GPU 中文演示应用",
-    "qs.s3": "切换内置纯 Java CPU 光栅化器（无 GPU 降级模式）",
+    "qs.s1": "运行全部 7 模块免窗口测试与 Windows FFM 实机冒烟测试",
+    "qs.s2": "启动低内存 55+ 组件库 Studio（Direct3D 11 GPU 硬件加速）",
+    "qs.s3": "一键打包 Windows 原生 .exe 启动器与 Setup.exe 安装包",
     "footer.sub": "纯 Java 25 · 原生 GPU 渲染 · 无 WebView · 零 JNI · 静置零帧"
   },
   en: {
@@ -115,25 +117,27 @@ const I18N = {
     "hero.ctaArch": "Explore Architecture",
     "common.copy": "Copy",
     "common.copied": "Copied ✓",
-    "showcase.meta": "Live Windows 11 Capture · Custom Frameless TitleBar · Win32 + Direct3D 11 + Direct2D 1.1 + DirectWrite (125% HiDPI)",
-    "showcase.badge": "Live GPU Capture",
+    "showcase.meta": "Live Windows 11 Capture · Left-Sidebar Component Studio · Win32 + Direct3D 11 + Direct2D + DirectWrite",
+    "shot.overview": "Overview & Themes",
+    "shot.forms": "Forms & Calendar",
+    "shot.dark": "Ocean Dark · EN",
     "metric.idle.k": "Idle Overhead",
     "metric.idle.v": "0 Frames",
-    "metric.idle.s": "Blocks inside Win32 GetMessageW (0% idle CPU)",
-    "metric.ffm.k": "Native Bridge",
-    "metric.ffm.s": "Direct COM / Win32 via FFM, zero JNI",
+    "metric.idle.s": "Blocks inside OS event loop (0% idle CPU)",
+    "metric.mem.k": "Private Memory",
+    "metric.mem.s": "-86.8% vs default JVM · ~3.8 MB live heap",
     "metric.deps.k": "Runtime Deps",
-    "metric.deps.s": "Zero third-party JARs across 5 core modules",
-    "metric.ui.k": "UI & Window Chrome",
-    "metric.ui.v": "22+ Widgets",
-    "metric.ui.s": "Custom TitleBar, vector Logo, full A11y tree",
+    "metric.deps.s": "Java 25 FFM for Win32 / macOS / Linux",
+    "metric.ui.k": "Widgets & Packaging",
+    "metric.ui.v": "55+ Widgets",
+    "metric.ui.s": "3-locale i18n · 6 themes · .exe & Setup",
     "arch.eyebrow": "ARCHITECTURE",
     "arch.title": "MyJava Architecture",
     "arch.desc": "Click any block to inspect its Maven module and Java source classes: declarative Java UI on top, retained scene & accessibility in the core, direct zero-JNI OS APIs below.",
     "arch.colApp": "Your Application",
     "arch.nodeApp": "Java app",
-    "arch.tagUi": "ui · 22+ components",
-    "arch.tagTheme": "Theme · Focus · Keymap · TitleBar",
+    "arch.tagUi": "ui · 55+ components",
+    "arch.tagTheme": "i18n · 6 Themes · Focus · TitleBar",
     "arch.nodeTest": "mvn test (JUnit 5)",
     "arch.tagNoWin": "No window needed",
     "arch.arrowLeft": "Declare<br />UI in Java",
@@ -151,15 +155,15 @@ const I18N = {
     "arch.arrowRight": "Direct<br />system APIs",
     "arch.colOs": "Operating System",
     "arch.nodeWin": "Windows (Implemented)",
-    "arch.nodeMac": "macOS (SPI)",
-    "arch.nodeLinux": "Linux (SPI)",
+    "arch.nodeMac": "macOS (FFM Backend)",
+    "arch.nodeLinux": "Linux (FFM Backend)",
     "arch.nodeNoGpu": "No GPU (Implemented)",
     "arch.tagCpu": "Built-in Java CPU rasterizer",
     "arch.coreFiles": "Core Implementation Classes",
     "tool.ui": "Fluent Java DSL",
-    "tool.plat": "Zero-JNI FFM",
+    "tool.plat": "Zero-JNI 3-OS FFM",
     "tool.test": "Headless JUnit 5",
-    "tool.pkg": "Standalone bundle",
+    "tool.pkg": "One-click .exe / Setup / .dmg",
     "play.eyebrow": "DECLARATIVE JAVA DSL",
     "play.title": "Build Native Desktop UIs in Plain Java",
     "play.desc": "No XML templates, no CSS parser overhead. Type-safe fluent Java API with fine-grained <code>Signal&lt;T&gt;</code> demand-driven rendering.",
@@ -175,24 +179,24 @@ const I18N = {
     "sim.sliderLabel": "Build Readiness (<code>Slider → ProgressBar</code>)",
     "sim.footer": "Event Loop: <strong>Idle (0% CPU · 0 GPU frames)</strong>",
     "comp.eyebrow": "BUILT-IN COMPONENTS",
-    "comp.title": "22+ Modern Native-Drawn Components",
-    "comp.desc": "Includes custom frameless TitleBar, BrandLogo, complete form inputs, Flexbox containers, virtualized ListView, and focus-trapped Dialog.",
-    "comp.f.all": "All (22)",
+    "comp.title": "55+ Modern Native-Drawn Components",
+    "comp.desc": "Custom TitleBar, grouped Sidebar, rich forms & DatePicker, sortable Table, TreeView, vector BarChart, Drawer, and Ctrl+K CommandPalette.",
+    "comp.f.all": "All Widgets (55+)",
     "comp.f.chrome": "Chrome & Brand",
-    "comp.f.layout": "Layout",
-    "comp.f.input": "Forms & Inputs",
-    "comp.f.display": "Display",
+    "comp.f.input": "Forms & Rich Inputs",
+    "comp.f.layout": "Layout & Display",
+    "comp.f.data": "Data & Charts",
     "comp.f.nav": "Navigation & Overlays",
     "cmp.eyebrow": "COMPARISON",
     "cmp.title": "A Modern Evolution for Java Desktop Apps",
-    "cmp.desc": "Compared against WebView/Electron wrappers and legacy Swing/JavaFX, MyJava targets thin direct OS abstractions and zero idle overhead.",
+    "cmp.desc": "Compared against WebView/Electron wrappers and legacy Swing/JavaFX, MyJava targets thin direct OS abstractions, low memory, and zero idle overhead.",
     "cmp.h.dim": "Dimension",
     "qs.eyebrow": "QUICKSTART",
-    "qs.title": "Run MyJava in Three Commands",
+    "qs.title": "Test, Run & Package in Three Commands",
     "qs.desc": "Requires only <strong>JDK 25 LTS</strong> and <strong>Maven</strong> — zero C/C++ toolchains needed.",
-    "qs.s1": "Run all headless UI tests and live Windows FFM smoke tests",
-    "qs.s2": "Launch the bilingual Showcase Demo on Direct3D 11 GPU",
-    "qs.s3": "Run with the built-in pure-Java CPU rasterizer (No-GPU fallback)",
+    "qs.s1": "Run all 7-module headless tests & Windows FFM smoke tests",
+    "qs.s2": "Launch the low-memory 55+ Component Studio on Direct3D 11 GPU",
+    "qs.s3": "One-click package Windows native .exe launcher & Setup.exe installer",
     "footer.sub": "Pure Java 25 · GPU-Native · No WebView · Zero JNI · Idle: zero frames"
   }
 };
@@ -330,33 +334,35 @@ const ARCH_DATA = {
     ]
   },
   macos: {
-    module: "myjava-platform (macOS SPI)",
+    module: "myjava-platform (macOS FFM)",
     zh: {
-      title: "macOS 原生后端 SPI 扩展接口",
-      desc: "已通过 PlatformBackend / PlatformRegistry 预留清晰边界，可直接通过 JDK 25 FFM 接入 Objective-C Runtime（Cocoa）、Metal 管线、CoreText 与 NSAccessibility。"
+      title: "macOS 原生 FFM 后端（Cocoa · Metal · CoreText · NSAccessibility）",
+      desc: "纯 Java 25 FFM 直调 libobjc.A.dylib（objc_msgSend）、Metal CAMetalLayer、CoreText 文本排版与 NSAccessibility 桥接，附带 .app/.dmg 一键打包脚本。"
     },
     en: {
-      title: "macOS Native Backend SPI Contract",
-      desc: "Clean PlatformBackend SPI boundary ready for JDK 25 FFM bindings to Objective-C Runtime (Cocoa), Metal, CoreText, and NSAccessibility."
+      title: "macOS Native FFM Backend (Cocoa · Metal · CoreText · NSAccessibility)",
+      desc: "Pure Java 25 FFM bindings to libobjc.A.dylib (objc_msgSend), Metal CAMetalLayer, CoreText shaping, and NSAccessibility bridge, plus .app/.dmg packaging script."
     },
     files: [
-      "io.myjava.platform.PlatformBackend (SPI)",
-      "io.myjava.platform.macos.MacOsPlatformBackend"
+      "io.myjava.platform.macos.ObjCRuntime / CocoaWindow",
+      "io.myjava.platform.macos.MetalGpuSurface",
+      "io.myjava.platform.macos.CoreTextShaper / MacOsA11yBridge"
     ]
   },
   linux: {
-    module: "myjava-platform (Linux SPI)",
+    module: "myjava-platform (Linux FFM)",
     zh: {
-      title: "Linux 原生后端 SPI 扩展接口",
-      desc: "已通过 PlatformBackend / PlatformRegistry 预留清晰边界，可直接通过 JDK 25 FFM 接入 XCB/Wayland、Vulkan、Pango/Cairo 与 AT-SPI。"
+      title: "Linux 原生 FFM 后端（XCB · Vulkan · Pango/Cairo · AT-SPI）",
+      desc: "纯 Java 25 FFM 直调 libxcb.so.1 事件循环、libvulkan.so.1 交换链、Pango/Cairo 排版与 AT-SPI 桥接，并支持 X11 MIT-SHM / CPU 降级与 .AppImage/.deb 打包。"
     },
     en: {
-      title: "Linux Native Backend SPI Contract",
-      desc: "Clean PlatformBackend SPI boundary ready for JDK 25 FFM bindings to XCB/Wayland, Vulkan, Pango/Cairo, and AT-SPI."
+      title: "Linux Native FFM Backend (XCB · Vulkan · Pango/Cairo · AT-SPI)",
+      desc: "Pure Java 25 FFM bindings to libxcb.so.1 event loop, libvulkan.so.1 swapchain, Pango/Cairo shaping, and AT-SPI bridge, with CPU fallback and .AppImage/.deb packaging."
     },
     files: [
-      "io.myjava.platform.PlatformBackend (SPI)",
-      "io.myjava.platform.linux.LinuxPlatformBackend"
+      "io.myjava.platform.linux.XcbNative / XcbWindow",
+      "io.myjava.platform.linux.VulkanGpuSurface",
+      "io.myjava.platform.linux.PangoTextShaper / LinuxAtSpiBridge"
     ]
   }
 };
@@ -428,28 +434,24 @@ void showcaseSupportsBilingualAndZeroIdleFrames() {
 };
 
 const COMPONENTS = [
-  { name: "TitleBar", cat: "chrome", role: "GROUP", zh: "自定义无边框顶部操作栏：拖拽移动、双击最大化、左中右插槽及最小化/最大化/关闭按钮。", en: "Frameless custom top bar with native drag, double-click maximize, custom slots, and vector window controls.", dsl: "titleBar(left, center, right)" },
-  { name: "BrandLogo", cat: "chrome", role: "GROUP", zh: "纯矢量 Canvas 绘制的 MyJava Prism-M 专属品牌 Logo，GPU/CPU 双后端清晰锐利。", en: "Pure-vector Canvas MyJava Prism-M emblem rendered crisply on both GPU and CPU backends.", dsl: "brandLogo(30)" },
-  { name: "Box / FlexBox", cat: "layout", role: "GROUP", zh: "支持背景色、渐变、边框、圆角、软阴影与裁剪的通用 Flexbox 容器。", en: "Versatile Flexbox container with fills, gradients, borders, rounded corners, shadows, and clipping.", dsl: "box().padding(16).radius(12)" },
-  { name: "Row & Column", cat: "layout", role: "GROUP", zh: "水平 / 垂直主轴弹性容器，支持 gap、flexGrow、justify 与 align。", en: "Horizontal and vertical Flex containers with gap, flexGrow, justify, and align.", dsl: "row().gap(12).align(CENTER)" },
-  { name: "Stack", cat: "layout", role: "GROUP", zh: "Z 轴层叠布局容器，用于承载模态弹窗、浮层与角标。", en: "Z-ordered overlay container for modals, popups, and layered compositions.", dsl: "stack().children(shell, modal)" },
-  { name: "Card", cat: "layout", role: "GROUP", zh: "自带表面色、1px 细边框与柔和阴影的现代 elevated 卡片。", en: "Elevated surface card with semantic theme background, hairline border, and soft shadow.", dsl: "card().gap(14).children(...)" },
-  { name: "ScrollView", cat: "layout", role: "SCROLL_AREA", zh: "支持鼠标滚轮与滚动条拖拽的视口裁剪滚动容器。", en: "Clipped scrollable viewport with smooth mouse wheel and interactive scrollbar thumb.", dsl: "scrollView(content)" },
-  { name: "Spacer & Divider", cat: "layout", role: "SEPARATOR", zh: "弹性占位器与水平/垂直 1px 清晰分割线。", en: "Flexible space distribution helper and crisp 1px horizontal/vertical separators.", dsl: "spacer() / divider()" },
-  { name: "Dynamic", cat: "layout", role: "GROUP", zh: "响应式结构切换容器，按 key Signal 精确重建子视图（支撑实时语言/页面切换）。", en: "Reactive subtree switcher keyed by a Signal for instant tab or language transitions.", dsl: "dynamic(lang::get, zh -> ...)" },
-  { name: "Text", cat: "display", role: "TEXT", zh: "支持静态或响应式文本、DirectWrite ClearType 中英文排版、字号字重与等宽字体。", en: "Static or reactive text with DirectWrite ClearType Latin/CJK shaping, weights, and monospace.", dsl: "text(() -> \"你好 \" + name.get())" },
-  { name: "Badge", cat: "display", role: "BADGE", zh: "5 种语义色胶囊状态标签（Neutral/Primary/Success/Warning/Danger）。", en: "Pill status badges with 5 semantic theme variants (Neutral/Primary/Success/Warning/Danger).", dsl: "badge(\"GPU · D3D11\").success()" },
-  { name: "ProgressBar", cat: "display", role: "PROGRESS_BAR", zh: "渐变填充圆角进度条，响应式绑定 0.0~1.0 浮点进度。", en: "Gradient rounded progress meter reactively bound to a 0.0–1.0 value supplier.", dsl: "progressBar(() -> val.get())" },
-  { name: "Button", cat: "input", role: "BUTTON", zh: "Primary/Secondary/Ghost/Danger 四种样式，支持悬停/按压/禁用态与键盘触发。", en: "Primary, Secondary, Ghost, and Danger buttons with hover/active/disabled states and keyboard trigger.", dsl: "button(\"保存\").primary().onClick(...)" },
-  { name: "TextInput", cat: "input", role: "TEXT_INPUT", zh: "单行输入框：光标命中测试、选区、Ctrl+A/C/V/X 剪贴板、密码掩码与输入法锚点。", en: "Single-line input with hit-test caret, selection, clipboard Cut/Copy/Paste, password mask, and IME anchor.", dsl: "textInput(sig).placeholder(...)" },
-  { name: "TextArea", cat: "input", role: "TEXT_AREA", zh: "多行自动换行文本编辑器，支持 Enter 换行与鼠标点击定位光标。", en: "Multi-line wrapping text editor with Enter newlines and click-to-place caret.", dsl: "textArea(notes).height(104)" },
-  { name: "Checkbox", cat: "input", role: "CHECKBOX", zh: "矢量勾选复选框，支持点击与 Space/Enter 键盘切换。", en: "Vector checkmark checkbox supporting pointer click and Space/Enter keyboard toggle.", dsl: "checkbox(flag, \"启用 GPU\")" },
-  { name: "Switch", cat: "input", role: "SWITCH", zh: "现代胶囊拨动开关，内置柔和滑块阴影与键盘焦点环。", en: "Modern pill toggle switch with thumb shadow and focus-visible ring.", dsl: "toggleSwitch(dark, \"深色\")" },
-  { name: "RadioGroup", cat: "input", role: "RADIO_GROUP", zh: "水平或垂直单选组，类型安全绑定任意泛型 Signal<T>。", en: "Horizontal or vertical radio group generically bound to Signal<T>.", dsl: "radioGroup(tier, opts, true)" },
-  { name: "Slider", cat: "input", role: "SLIDER", zh: "支持鼠标点击拖拽与方向键步进微调的交互滑块。", en: "Continuous or stepped slider with pointer dragging and arrow-key fine control.", dsl: "slider(vol, 0, 100, 1)" },
-  { name: "Select", cat: "nav", role: "COMBO_BOX", zh: "基于 Overlay 弹层的下拉选择器，永不被父卡片裁剪。", en: "Overlay-rendered dropdown combobox that never clips inside parent cards.", dsl: "select(backend, options)" },
-  { name: "Tabs", cat: "nav", role: "TAB_LIST", zh: "分段胶囊标签栏，带选中浮起卡片效果与 Tab 键盘焦点。", en: "Segmented pill tab bar with elevated active pill and keyboard navigation.", dsl: "tabs(activeTab, labels)" },
-  { name: "ListView & Dialog", cat: "nav", role: "LIST / DIALOG", zh: "O(可见行) 视口虚拟化列表 + 焦点锁定模态对话框（Escape/遮罩关闭）。", en: "O(visible) virtualized ListView plus focus-trapped modal Dialog with Escape/backdrop dismiss.", dsl: "listView(...) / dialog(...)" }
+  { name: "TitleBar & BrandLogo", cat: "chrome", role: "CHROME", zh: "自定义无边框顶部操作栏（DWM 圆角、拖拽、8 向缩放）与纯矢量 Prism-M Logo。", en: "Frameless custom TitleBar (DWM corners, native drag, 8-edge resize) + vector Prism-M logo.", dsl: "titleBar(left, center, right) / brandLogo(28)" },
+  { name: "I18n & ThemeManager", cat: "chrome", role: "SYSTEM", zh: "UTF-8 .properties 真实国际化（中/英/日三语热切）与 6 套动态主题预设 + 自定义主色。", en: "Real UTF-8 .properties i18n (zh/en/ja live switching) + 6 ThemePresets + live accent override.", dsl: "I18n.t(\"app.title\") / themes.setPreset(ROSE)" },
+  { name: "Button / IconButton / Group", cat: "input", role: "BUTTON", zh: "Primary/Secondary/Ghost/Danger 按钮、22 种矢量图标按钮、ButtonGroup 与 SegmentedControl。", en: "4 button variants, 22-primitive vector IconButton, ButtonGroup, and SegmentedControl.", dsl: "button(\"Save\").primary() / segmentedControl(...)" },
+  { name: "TextInput / TextArea / Search", cat: "input", role: "INPUT", zh: "单行/密码/多行输入、实时校验 FormField、带清空按钮的 SearchInput 与剪贴板支持。", en: "Single-line, password, multi-line TextArea, validated FormField, and SearchInput.", dsl: "formField(..., textInput(name)) / searchInput(...)" },
+  { name: "NumberInput & OtpInput", cat: "input", role: "INPUT", zh: "步进数值微调框（上下限约束）与 4–8 位独立格子验证码输入框。", en: "Bounded numeric stepper and multi-cell 4–8 digit verification code input.", dsl: "numberInput(qty, 0, 99, 1) / otpInput(code, 6)" },
+  { name: "Checkbox / Switch / Radio / Select", cat: "input", role: "CHOICE", zh: "矢量勾选复选框、胶囊拨动开关、泛型单选组与浮层下拉选择器 Select。", en: "Vector Checkbox, pill Switch, generic RadioGroup, and overlay-rendered Select combobox.", dsl: "toggleSwitch(sw, ...) / select(backend, opts)" },
+  { name: "Slider & RangeSlider", cat: "input", role: "SLIDER", zh: "单点滑块与双拇指区间范围滑块，支持鼠标拖拽与键盘步进。", en: "Single-thumb Slider and dual-thumb RangeSlider with pointer drag and arrow keys.", dsl: "slider(v, 0, 100, 1) / rangeSlider(lo, hi, 0, 100)" },
+  { name: "Rating / ColorPicker / DatePicker", cat: "input", role: "PICKER", zh: "5 星矢量评分、实时调色盘拾色器与完整月历网格 DatePicker。", en: "Vector star Rating, swatch ColorPicker, and interactive monthly calendar DatePicker.", dsl: "rating(r, 5) / colorPicker(c) / datePicker(d)" },
+  { name: "SplitPane & Accordion", cat: "layout", role: "LAYOUT", zh: "可实时拖拽调整比例的 SplitPane 分割面板与可折叠展开的 Accordion 手风琴。", en: "Draggable SplitPane divider and collapsible Accordion disclosure panels.", dsl: "splitPane(left, right, 0.42f) / accordion(...)" },
+  { name: "FlexBox / Card / ScrollView", cat: "layout", role: "LAYOUT", zh: "Row/Column/Stack/Box 弹性容器、Elevated Card、裁剪滚动视图与 Dynamic 响应式节点。", en: "Row/Column/Stack/Box Flexbox, elevated Card, clipped ScrollView, and reactive Dynamic.", dsl: "card().gap(14) / scrollView(content)" },
+  { name: "Avatar / Badge / Tag / Chip", cat: "layout", role: "DISPLAY", zh: "在线状态指示头像、5 语义色 Badge、可关闭 Tag、筛选 Chip 与 Kbd 快捷键帽。", en: "Presence Avatar, 5-tone Badge, closable Tag, filter Chip, and tactile Kbd keycaps.", dsl: "avatar(\"CM\").status(ONLINE) / chip(\"GPU\", sig)" },
+  { name: "Icon / CodeBlock / Skeleton / StatCard", cat: "layout", role: "DISPLAY", zh: "22 种纯矢量内置图标、带语言标签的代码块、骨架屏、空状态与 KPI 指标卡片。", en: "22 built-in vector Icons, styled CodeBlock, Skeleton shimmer, EmptyState, and StatCard.", dsl: "icon(Icon.Kind.STAR, 18) / statCard(...)" },
+  { name: "Sortable Data Table", cat: "data", role: "TABLE", zh: "支持点击列头升降序排序、行选中高亮与列权重配比的原生数据表格。", en: "Native data table with clickable ascending/descending column sorting and row selection.", dsl: "table(columns, rows, selectedIdx)" },
+  { name: "TreeView & Virtual ListView", cat: "data", role: "DATA", zh: "可展开折叠的层级文件树 TreeView 与 O(可见行) 200+ 项虚拟化列表 ListView。", en: "Expandable hierarchical TreeView and O(visible) virtualized ListView.", dsl: "treeView(roots, sel) / listView(items, sel, ...)" },
+  { name: "BarChart / Sparkline / Timeline", cat: "data", role: "CHART", zh: "GPU 矢量柱状图、迷你折线趋势图 Sparkline 与垂直事件时间轴 Timeline。", en: "GPU vector BarChart, compact Sparkline trendline, and semantic vertical Timeline.", dsl: "barChart(data) / sparkline(pts) / timeline(items)" },
+  { name: "Sidebar / Tabs / Breadcrumb", cat: "nav", role: "NAV", zh: "分组左侧导航栏 Sidebar（带计数角标）、分段 Tabs、面包屑、Pagination 分页与 Stepper 步骤条。", en: "Grouped left Sidebar with badges, segmented Tabs, Breadcrumb, Pagination, and Stepper.", dsl: "sidebar(page, groups, 232) / stepper(steps, idx)" },
+  { name: "Dialog / Drawer / CommandPalette", cat: "nav", role: "OVERLAY", zh: "焦点锁定模态弹窗 Dialog、右侧滑出抽屉 Drawer 与 Ctrl+K 实时搜索命令面板。", en: "Focus-trapped modal Dialog, right slide-over Drawer, and Ctrl+K searchable CommandPalette.", dsl: "dialog(...) / drawer(...) / commandPalette(...)" },
+  { name: "Alert / Toast / Popover / Progress", cat: "nav", role: "FEEDBACK", zh: "4 语义色 Alert、堆叠通知 ToastHost、浮层 Popover/Tooltip/DropdownMenu、环形进度与 Spinner。", en: "4-tone Alert, stackable ToastHost, Popover/Tooltip/DropdownMenu, CircularProgress, and Spinner.", dsl: "toastHost.push(...) / circularProgress(...)" }
 ];
 
 const CMP_ROWS = {
@@ -494,7 +496,9 @@ const simSliderEl = document.getElementById("sim-slider");
 const simPctEl = document.getElementById("sim-pct");
 const simFillEl = document.getElementById("sim-progress-fill");
 const compGrid = document.getElementById("comp-grid");
-const filterPills = document.querySelectorAll(".filter-pill");
+const filterPills = document.querySelectorAll(".filter-pill[data-filter]");
+const shotPills = document.querySelectorAll("[data-shot]");
+const showcaseImg = document.getElementById("showcase-img");
 const cmpTbody = document.getElementById("cmp-tbody");
 
 function applyLanguage(lang) {
@@ -614,6 +618,14 @@ filterPills.forEach(p => {
     filterPills.forEach(x => x.classList.remove("active"));
     p.classList.add("active");
     renderComponents(p.dataset.filter);
+  });
+});
+
+shotPills.forEach(p => {
+  p.addEventListener("click", () => {
+    shotPills.forEach(x => x.classList.remove("active"));
+    p.classList.add("active");
+    if (showcaseImg) showcaseImg.src = p.dataset.shot;
   });
 });
 
